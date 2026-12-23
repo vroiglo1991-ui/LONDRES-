@@ -3,53 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LONDON — Hermi & Dani</title>
-    <!-- Tailwind CSS -->
+    <title>LONDON — Hermi &amp; Dani</title>
+
+    <!-- Favicon & Apple Touch Icon (SVG Londres / Big Ben) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23B22222'/%3E%3Crect x='26' y='16' width='12' height='36' rx='2' fill='%23FAF8F5'/%3E%3Cpolygon points='25,16 32,7 39,16' fill='%23D4A017'/%3E%3Ccircle cx='32' cy='24' r='4.5' fill='%23121417'/%3E%3Crect x='14' y='50' width='36' height='5' rx='2' fill='%23FAF8F5'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23B22222'/%3E%3Crect x='74' y='44' width='32' height='100' rx='6' fill='%23FAF8F5'/%3E%3Cpolygon points='70,44 90,18 110,44' fill='%23D4A017'/%3E%3Ccircle cx='90' cy='66' r='12' fill='%23121417'/%3E%3Crect x='38' y='140' width='104' height='14' rx='6' fill='%23FAF8F5'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#B22222">
+
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Archivo Black (Poster Title), Inter (Clean Body), Playfair Display (Editorial Accent) -->
+
+    <!-- Google Fonts: Archivo Black (Poster), Inter (UI), Playfair Display (Editorial), JetBrains Mono (Data) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+
     <style>
+        /* ==========================================================================
+           DESIGN TOKENS & EDITORIAL BASE
+           ========================================================================== */
         :root {
-            --london-red: #B22222;
+            --london-crimson: #B22222;
+            --london-crimson-dark: #8F1A1A;
+            --london-ink: #121417;
             --london-navy: #0F172A;
-            --paper-bg: #EFECE6;
-            --paper-card: #FAF8F5;
+            --london-brass: #C89B3C;
+            --paper-canvas: #EFECE6;
+            --paper-surface: #FAF8F4;
+            --hairline: rgba(18, 20, 23, 0.11);
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--paper-bg);
-            color: #1A1A1A;
-            overflow-x: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--paper-canvas);
+            color: var(--london-ink);
+            overflow-x: clip;
         }
 
         .font-poster {
             font-family: 'Archivo Black', sans-serif;
-            letter-spacing: -0.04em;
-            line-height: 0.85;
+            letter-spacing: -0.045em;
+            line-height: 0.86;
         }
 
         .font-editorial {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Playfair Display', Georgia, serif;
         }
 
-        /* Subtle paper grain texture matching the reference hero image */
-        .paper-texture {
-            background-color: #EAE7E1;
-            background-image: 
-                radial-gradient(rgba(0,0,0,0.045) 1px, transparent 0),
-                radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0);
-            background-size: 24px 24px;
-            background-position: 0 0, 12px 12px;
+        .font-mono-data {
+            font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Parallax background styling */
+        /* Textura de papel editorial + grano sutil */
+        .paper-canvas {
+            background-color: #EAE6DF;
+            background-image:
+                radial-gradient(rgba(18, 20, 23, 0.045) 1px, transparent 0),
+                radial-gradient(rgba(18, 20, 23, 0.025) 1px, transparent 0);
+            background-size: 26px 26px;
+            background-position: 0 0, 13px 13px;
+        }
+
+        /* Superficie editorial con borde fino y sutil profundidad sobre las ondas */
+        .editorial-card {
+            background-color: rgba(250, 248, 244, 0.92);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid var(--hairline);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease;
+        }
+        .editorial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 44px -18px rgba(18, 20, 23, 0.16);
+            border-color: rgba(178, 34, 34, 0.28);
+        }
+
+        /* ==========================================================================
+           SCROLL PROGRESS & PARALLAX MANIFESTO
+           ========================================================================== */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #B22222 0%, #D97706 60%, #F59E0B 100%);
+            z-index: 120;
+            transition: width 0.08s ease-out;
+        }
+
         .parallax-banner {
-            background-image: linear-gradient(rgba(15, 23, 42, 0.72), rgba(178, 34, 34, 0.65)), url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1920&q=80');
+            background-image:
+                linear-gradient(135deg, rgba(15, 23, 42, 0.82) 0%, rgba(18, 20, 23, 0.65) 45%, rgba(143, 26, 26, 0.78) 100%),
+                url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1920&q=80');
             background-attachment: fixed;
             background-position: center;
             background-repeat: no-repeat;
@@ -62,58 +113,65 @@
             }
         }
 
-        /* Tab active state */
-        .tab-btn.active {
-            background-color: var(--london-red);
-            color: #ffffff;
-            border-color: var(--london-red);
-            box-shadow: 0 10px 25px -5px rgba(178, 34, 34, 0.35);
-        }
-
-        /* Minimalist micro-interactions & scroll reveal */
+        /* ==========================================================================
+           ANIMACIONES Y MICRO-INTERACCIONES
+           ========================================================================== */
         .reveal {
             opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(24px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
-        .card-hover {
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+            50% { transform: translateY(-8px) rotate(0.8deg); }
         }
-        .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 18px 36px -12px rgba(26, 26, 26, 0.14);
-            border-color: rgba(178, 34, 34, 0.25);
+        .animate-float-slow {
+            animation: floatSlow 6s ease-in-out infinite;
         }
 
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
+        @keyframes pulseRing {
+            0% { transform: scale(1); opacity: 0.75; }
+            100% { transform: scale(2.1); opacity: 0; }
         }
-        ::-webkit-scrollbar-track {
-            background: #EAE7E1;
-        }
-        ::-webkit-scrollbar-thumb {
+        .pulse-dot::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
             background: #B22222;
-            border-radius: 4px;
+            animation: pulseRing 2.2s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
         }
 
-        /* Ultra-pro scroll progress bar */
-        #scroll-progress {
+        /* Fondo vivo: Líneas onduladas de ruta de autobús londinense */
+        #london-routes-bg {
             position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            width: 0%;
-            background: linear-gradient(90deg, #B22222, #f59e0b);
-            z-index: 100;
-            transition: width 0.08s ease-out;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
         }
 
-        /* Staggered card entrance */
+        .route-stop-dot {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), fill 0.35s ease, stroke 0.35s ease;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .route-stop-dot.passed {
+            fill: #B22222;
+            stroke: #FAF8F4;
+            transform: scale(1.22);
+        }
+
+        /* Entrada escalonada de tarjetas dinámicas */
         @keyframes fadeUpIn {
             from {
                 opacity: 0;
@@ -125,27 +183,108 @@
             }
         }
         .animate-stagger {
-            animation: fadeUpIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: fadeUpIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             opacity: 0;
         }
 
-        /* Image Lightbox Zoom */
+        /* ==========================================================================
+           COMPONENTES INTERACTIVOS (TABS, FILTROS, COMIC BUBBLE, LIGHTBOX, TOAST)
+           ========================================================================== */
+        .tab-btn.active {
+            background-color: var(--london-crimson);
+            color: #ffffff;
+            border-color: var(--london-crimson);
+            box-shadow: 0 12px 28px -8px rgba(178, 34, 34, 0.45);
+        }
+
+        .spot-filter-btn.active {
+            background-color: var(--london-ink);
+            color: #ffffff;
+            border-color: var(--london-ink);
+        }
+
+        /* Línea de metro vertical para el itinerario */
+        .tube-line::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            bottom: 24px;
+            left: 19px;
+            width: 3px;
+            background: linear-gradient(180deg, #B22222 0%, rgba(178, 34, 34, 0.25) 100%);
+            border-radius: 999px;
+        }
+
+        /* Parada completada */
+        .stop-completed {
+            opacity: 0.72;
+            background-color: #F4F2EC;
+        }
+        .stop-completed .stop-title {
+            text-decoration: line-through;
+            text-decoration-color: rgba(178, 34, 34, 0.55);
+            text-decoration-thickness: 2px;
+        }
+
+        /* Bocadillo de cómic mejorado */
+        .comic-bubble {
+            position: relative;
+            background: #FAF8F4;
+            border: 3px solid #121417;
+            box-shadow: 7px 7px 0px #121417;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+        .comic-bubble:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: 10px 10px 0px #B22222;
+        }
+        .comic-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -19px;
+            left: 42px;
+            border-width: 19px 17px 0 0;
+            border-style: solid;
+            border-color: #121417 transparent transparent transparent;
+        }
+        .comic-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 45px;
+            z-index: 1;
+            border-width: 13px 12px 0 0;
+            border-style: solid;
+            border-color: #FAF8F4 transparent transparent transparent;
+        }
+
+        /* Lightbox modal */
         #lightbox {
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: opacity 0.3s ease;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: opacity 0.28s ease;
         }
         #lightbox-img {
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
         #lightbox.active #lightbox-img {
             transform: scale(1);
         }
         #lightbox:not(.active) #lightbox-img {
-            transform: scale(0.92);
+            transform: scale(0.93);
         }
 
-        /* Hide scrollbar for horizontal carousel */
+        /* Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EAE6DF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B22222;
+            border-radius: 4px;
+        }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -153,405 +292,913 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+
+        /* Respeto por usuarios que prefieren reducir movimiento */
+        @media (prefers-reduced-motion: reduce) {
+            .animate-float-slow, .pulse-dot::after, .animate-stagger {
+                animation: none !important;
+            }
+            .reveal, .animate-stagger {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
     </style>
 </head>
-<body class="paper-texture antialiased selection:bg-[#B22222] selection:text-white">
-    <!-- Top Scroll Progress Bar -->
-    <div id="scroll-progress"></div>
+<body class="paper-canvas antialiased selection:bg-[#B22222] selection:text-white pb-24 md:pb-0">
 
-    <!-- Top Navigation Bar -->
-    <nav class="sticky top-0 z-50 bg-[#EAE7E1]/90 backdrop-blur-md border-b border-black/10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <a href="#hero" class="flex items-center gap-2 group">
-                <span class="w-3 h-3 rounded-full bg-[#B22222] inline-block group-hover:scale-125 transition-transform"></span>
-                <span class="font-poster text-xl tracking-tight text-[#1A1A1A]">LONDON<span class="text-[#B22222]">.</span></span>
-            </a>
+    <!-- Barra de progreso de lectura -->
+    <div id="scroll-progress" aria-hidden="true"></div>
 
-            <div class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-widest text-neutral-700">
-                <a href="#itinerario" class="hover:text-[#B22222] transition-colors">Itinerario</a>
+    <!-- ======================================================================
+         FONDO VIVO: LÍNEAS ONDULADAS DE BUS DE LONDRES REACTIVAS AL SCROLL
+         ====================================================================== -->
+    <div id="london-routes-bg" aria-hidden="true">
+        <svg id="london-routes-svg" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <defs>
+                <!-- Gradiente carmesí para la Ruta 24 iluminada -->
+                <linearGradient id="route24-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#8F1A1A" stop-opacity="0.45" />
+                    <stop offset="55%" stop-color="#B22222" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#D97706" stop-opacity="0.65" />
+                </linearGradient>
+
+                <!-- Resplandor suave del faro del autobús -->
+                <radialGradient id="bus-headlight" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.65" />
+                    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+                </radialGradient>
+            </defs>
+
+            <!-- Onda 1: Línea secundaria azul Támesis / Piccadilly -->
+            <path id="wave-navy" fill="none" stroke="#0F172A" stroke-opacity="0.11" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Onda 2: Línea fina dorada Royal Brass -->
+            <path id="wave-brass" fill="none" stroke="#C89B3C" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="6 10" stroke-linecap="round" />
+
+            <!-- Onda 3 (Base): Carril guía de la famosa Línea 24 -->
+            <path id="wave-bus-base" fill="none" stroke="#B22222" stroke-opacity="0.14" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round" />
+
+            <!-- Onda 3 (Progreso): Trazo vivo que se dibuja al hacer scroll -->
+            <path id="wave-bus-active" fill="none" stroke="url(#route24-grad)" stroke-width="3.5" stroke-linecap="round" />
+
+            <!-- Paradas minimalistas estilo Roundel de Londres -->
+            <g id="route-stops-group"></g>
+
+            <!-- Autobús rojo londinense de dos pisos que recorre la onda con el scroll -->
+            <g id="scroll-bus" opacity="0.92">
+                <!-- Haz de luz delantero -->
+                <circle cx="24" cy="-2" r="14" fill="url(#bus-headlight)" />
+                <!-- Sombra suave sobre la línea -->
+                <ellipse cx="0" cy="6" rx="19" ry="3.2" fill="#121417" fill-opacity="0.18" />
+                <!-- Carrocería Double-Decker clásica -->
+                <rect x="-18" y="-17" width="36" height="20" rx="4.5" fill="#B22222" stroke="#FAF8F4" stroke-width="1.3" />
+                <!-- Franja crema clásica de autobús londinense -->
+                <line x1="-17" y1="-7" x2="17" y2="-7" stroke="#FAF8F4" stroke-width="1.4" stroke-opacity="0.9" />
+                <!-- Ventanas planta superior -->
+                <rect x="-14" y="-14.5" width="6" height="4.5" rx="1" fill="#FAF8F4" fill-opacity="0.88" />
+                <rect x="-6" y="-14.5" width="6" height="4.5" rx="1" fill="#FAF8F4" fill-opacity="0.88" />
+                <rect x="2" y="-14.5" width="6" height="4.5" rx="1" fill="#FAF8F4" fill-opacity="0.88" />
+                <rect x="10" y="-14.5" width="5.5" height="4.5" rx="1" fill="#FDE68A" />
+                <!-- Ventanas planta inferior -->
+                <rect x="-14" y="-4.5" width="6.5" height="4.5" rx="1" fill="#FAF8F4" fill-opacity="0.82" />
+                <rect x="-5.5" y="-4.5" width="6.5" height="4.5" rx="1" fill="#FAF8F4" fill-opacity="0.82" />
+                <rect x="3" y="-4.5" width="6.5" height="4.5" rx="1" fill="#FAF8F4" fill-opacity="0.82" />
+                <!-- Faro delantero -->
+                <circle cx="17.5" cy="-1.5" r="1.5" fill="#FDE68A" />
+                <!-- Ruedas -->
+                <circle cx="-10" cy="3.5" r="3.4" fill="#121417" stroke="#FAF8F4" stroke-width="1.2" />
+                <circle cx="10" cy="3.5" r="3.4" fill="#121417" stroke="#FAF8F4" stroke-width="1.2" />
+                <!-- Etiqueta flotante Línea 24 -->
+                <g transform="translate(0, -25)">
+                    <rect x="-11" y="-6.5" width="22" height="11" rx="5.5" fill="#121417" />
+                    <text x="0" y="1.5" text-anchor="middle" fill="#FAF8F4" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="700">24</text>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <!-- ======================================================================
+         NAVBAR STICKY CON RELOJ DE LONDRES EN DIRECTO
+         ====================================================================== -->
+    <nav class="sticky top-0 z-50 bg-[#EAE6DF]/88 backdrop-blur-lg border-b border-black/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Logo + Live London Clock -->
+            <div class="flex items-center gap-3.5">
+                <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+                    <span class="relative w-2.5 h-2.5 rounded-full bg-[#B22222] inline-block pulse-dot"></span>
+                    <span class="font-poster text-xl tracking-tight text-[#121417]">LONDON<span class="text-[#B22222]">.</span></span>
+                </a>
+
+                <div class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/[0.05] border border-black/10 text-[11px] font-mono-data text-neutral-700" title="Hora actual en Londres (GMT)">
+                    <i data-lucide="clock" class="w-3 h-3 text-[#B22222]"></i>
+                    <span>LDN</span>
+                    <span id="london-clock-nav" class="font-semibold text-[#121417]">--:--</span>
+                </div>
+            </div>
+
+            <!-- Navegación Desktop -->
+            <div class="hidden md:flex items-center gap-7 text-[11px] font-bold uppercase tracking-[0.16em] text-neutral-600">
+                <a href="#centro-mando" class="hover:text-[#B22222] transition-colors">Base</a>
                 <a href="#transporte" class="hover:text-[#B22222] transition-colors">Tren &amp; Bus</a>
-                <a href="#luces" class="hover:text-[#B22222] transition-colors">Luces</a>
-                <a href="#chinatown" class="hover:text-[#B22222] transition-colors">Chinatown</a>
+                <a href="#itinerario" class="hover:text-[#B22222] transition-colors">Itinerario</a>
                 <a href="#fotos" class="hover:text-[#B22222] transition-colors">Photo Spots</a>
+                <a href="#frases" class="hover:text-[#B22222] transition-colors">Frases</a>
                 <a href="#tips" class="hover:text-[#B22222] transition-colors">Tips</a>
             </div>
 
-            <a href="https://www.google.com/maps/search/?api=1&query=DoubleTree+by+Hilton+Hotel+London+Victoria" target="_blank" rel="noopener noreferrer" 
-               class="inline-flex items-center gap-1.5 bg-[#1A1A1A] text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-[#B22222] transition-colors shadow-sm">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
-                <span>Volver al Hotel</span>
-            </a>
+            <!-- CTA Volver al Hotel + Menú móvil -->
+            <div class="flex items-center gap-2">
+                <a href="https://www.google.com/maps/search/?api=1&query=DoubleTree+by+Hilton+Hotel+London+Victoria"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 bg-[#121417] text-white text-xs font-semibold px-3.5 sm:px-4 py-2 rounded-full hover:bg-[#B22222] transition-colors shadow-sm">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                    <span>Volver al Hotel</span>
+                </a>
+
+                <button type="button"
+                        id="mobile-menu-btn"
+                        onclick="toggleMobileMenu()"
+                        aria-label="Abrir menú de navegación"
+                        aria-expanded="false"
+                        class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-black/15 bg-white/80 text-[#121417] hover:border-[#B22222] transition-colors cursor-pointer">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú desplegable móvil -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-black/10 bg-[#FAF8F4]/95 backdrop-blur-lg">
+            <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap gap-2 justify-center">
+                <a href="#centro-mando" onclick="closeMobileMenu()" class="px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-black/10 text-neutral-800 hover:border-[#B22222]">Hotel Base</a>
+                <a href="#transporte" onclick="closeMobileMenu()" class="px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-black/10 text-neutral-800 hover:border-[#B22222]">Tren &amp; Bus</a>
+                <a href="#itinerario" onclick="closeMobileMenu()" class="px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-black/10 text-neutral-800 hover:border-[#B22222]">Itinerario</a>
+                <a href="#fotos" onclick="closeMobileMenu()" class="px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-black/10 text-neutral-800 hover:border-[#B22222]">Photo Spots</a>
+                <a href="#frases" onclick="closeMobileMenu()" class="px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-black/10 text-neutral-800 hover:border-[#B22222]">Frases</a>
+                <a href="#tips" onclick="closeMobileMenu()" class="px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-black/10 text-neutral-800 hover:border-[#B22222]">Tips &amp; Salud</a>
+            </div>
         </div>
     </nav>
 
-    <!-- HERO SECTION (Inspired by the provided poster image) -->
-    <header id="hero" class="relative w-full min-h-[82vh] md:min-h-[90vh] flex flex-col justify-between overflow-hidden pt-10 md:pt-14 px-4 sm:px-8 border-b border-black/10">
-        <!-- Subtle top metadata -->
-        <div class="max-w-7xl w-full mx-auto flex justify-between items-center text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-neutral-600 z-20">
-            <span>New Year's Edition</span>
-            <span>01 — 02 Enero</span>
+    <!-- ======================================================================
+         HERO EDITORIAL TIPO PORTADA DE REVISTA
+         ====================================================================== -->
+    <header id="hero" class="relative z-10 w-full min-h-[86vh] md:min-h-[92vh] flex flex-col justify-between overflow-hidden pt-7 md:pt-11 px-4 sm:px-8 border-b border-black/10">
+        <!-- Resplandor ambiental sutil -->
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[22rem] rounded-full bg-[#B22222]/[0.07] blur-3xl"></div>
+
+        <!-- Fila editorial superior -->
+        <div class="max-w-7xl w-full mx-auto flex flex-wrap justify-between items-center gap-2 text-[10px] sm:text-xs font-mono-data uppercase tracking-[0.18em] text-neutral-600 z-20 pb-3 border-b border-black/10">
+            <span class="inline-flex items-center gap-2 font-semibold text-[#121417]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#B22222]"></span>
+                ISSUE Nº 01 • NEW YEAR'S EDITION
+            </span>
+            <span class="hidden md:inline text-neutral-500">51.5072° N, 0.1276° W</span>
+            <span class="font-semibold text-[#121417]">01 — 02 ENERO</span>
         </div>
 
-        <!-- Center Massive LONDON + Big Ben Overlay -->
-        <div class="relative flex-1 flex flex-col items-center justify-center max-w-7xl w-full mx-auto my-4">
-            <!-- Massive Crimson Text -->
+        <!-- Composición central: LONDON monumental + Arco del Big Ben -->
+        <div class="relative flex-1 flex flex-col items-center justify-center max-w-7xl w-full mx-auto my-5">
+            <!-- Titular Póster -->
             <h1 class="font-poster text-[#B22222] text-center select-none w-full z-10 drop-shadow-sm"
-                style="font-size: clamp(4.2rem, 19.5vw, 17rem);">
+                style="font-size: clamp(4.3rem, 19vw, 16.5rem);">
                 LONDON
             </h1>
 
-            <!-- Flanking Subtitles matching the reference image layout -->
-            <div class="w-full flex flex-col sm:flex-row justify-between items-center px-2 sm:px-6 mt-2 sm:-mt-4 md:-mt-8 z-20 gap-2 text-center sm:text-left">
-                <p class="text-[11px] sm:text-xs md:text-sm font-semibold uppercase tracking-[0.18em] text-neutral-800">
+            <!-- Lema lateral editorial -->
+            <div class="w-full flex flex-col sm:flex-row justify-between items-center px-2 sm:px-6 mt-2 sm:-mt-5 md:-mt-9 z-20 gap-1.5 text-center sm:text-left">
+                <p class="text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-[0.2em] text-neutral-800">
                     COZY AND CINEMATIC VIBES
                 </p>
-                <p class="text-[11px] sm:text-xs md:text-sm font-semibold uppercase tracking-[0.18em] text-neutral-800">
+                <p class="text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-[0.2em] text-neutral-800">
                     SKYLINE VIEWS FROM ABOVE
                 </p>
             </div>
 
-            <!-- Big Ben Image rising in the foreground center -->
-            <div class="relative z-20 -mt-6 sm:-mt-20 md:-mt-32 lg:-mt-44 flex justify-center pointer-events-none">
-                <div id="hero-bigben" class="relative w-48 sm:w-64 md:w-80 lg:w-96 aspect-[3/4] rounded-t-full overflow-hidden shadow-2xl border-4 border-[#EAE7E1] will-change-transform transition-transform duration-150 ease-out">
-                    <img src="https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=900&q=85" 
-                         alt="Big Ben London" 
-                         class="w-full h-full object-cover object-top scale-105"
-                         onerror="this.src='https://placehold.co/600x800/B22222/FFFFFF?text=BIG+BEN'">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/30 via-transparent to-transparent"></div>
+            <!-- Arco del Big Ben (capas separadas para parallax + flotación sin conflicto) -->
+            <div class="relative z-20 -mt-3 sm:-mt-20 md:-mt-32 lg:-mt-40 flex justify-center">
+                <div id="hero-bigben" class="will-change-transform transition-transform duration-150 ease-out">
+                    <div class="relative w-52 sm:w-64 md:w-80 lg:w-[23rem] aspect-[3/4] rounded-t-full overflow-hidden shadow-[0_30px_70px_-20px_rgba(18,20,23,0.45)] border-[5px] border-[#FAF8F4] ring-1 ring-black/10 animate-float-slow">
+                        <img src="https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=950&q=85"
+                             alt="Big Ben y el Palacio de Westminster en Londres"
+                             class="w-full h-full object-cover object-top scale-105"
+                             onerror="this.src='https://placehold.co/600x800/B22222/FFFFFF?text=BIG+BEN'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#121417]/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 inset-x-4 flex items-center justify-between text-white">
+                            <span class="font-mono-data text-[10px] uppercase tracking-widest bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
+                                Zone 1 • SW1
+                            </span>
+                            <span class="font-mono-data text-[10px] uppercase tracking-widest bg-[#B22222]/90 px-2.5 py-1 rounded-full">
+                                48H Route
+                            </span>
+                        </div>
+                    </div>
                 </div>
+            </div>
+
+            <!-- CTAs principales de la landing -->
+            <div class="relative z-30 mt-7 flex flex-wrap items-center justify-center gap-3">
+                <a href="#itinerario"
+                   class="group inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full bg-[#B22222] text-white text-xs sm:text-sm font-bold tracking-wide hover:bg-[#8F1A1A] transition-all shadow-lg shadow-red-900/25">
+                    <span>Ver Itinerario Interactivo</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-0.5 transition-transform"></i>
+                </a>
+                <a href="#transporte"
+                   class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#FAF8F4] text-[#121417] border border-black/15 text-xs sm:text-sm font-bold tracking-wide hover:border-[#B22222] hover:text-[#B22222] transition-all shadow-sm">
+                    <i data-lucide="train-front" class="w-4 h-4"></i>
+                    <span>Gatwick → Victoria</span>
+                </a>
             </div>
         </div>
 
-        <!-- Bottom Corner Credits (Matching reference image) -->
-        <div class="max-w-7xl w-full mx-auto flex justify-between items-end pb-8 sm:pb-10 z-30 text-xs sm:text-sm font-medium text-neutral-800">
+        <!-- Pie editorial del Hero -->
+        <div class="max-w-7xl w-full mx-auto flex justify-between items-end pb-6 pt-5 z-30 text-xs sm:text-sm font-medium text-neutral-800 border-t border-black/10">
             <div class="flex flex-col">
-                <span class="text-[10px] uppercase tracking-widest text-neutral-500">Travelers</span>
+                <span class="text-[10px] font-mono-data uppercase tracking-widest text-neutral-500">Travelers</span>
                 <span class="font-bold tracking-tight">Hermi &amp; Dani</span>
             </div>
-            <a href="#itinerario" class="hidden sm:inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-[#B22222] hover:translate-y-0.5 transition-transform">
-                Ver Itinerario <i data-lucide="arrow-down" class="w-4 h-4 stroke-[1.75]"></i>
-            </a>
+            <div class="hidden sm:flex items-center gap-4 text-[11px] font-mono-data uppercase tracking-widest text-neutral-600">
+                <span>Desfile 12:00</span>
+                <span class="text-[#B22222]">✦</span>
+                <span>Bus 24</span>
+                <span class="text-[#B22222]">✦</span>
+                <span>Sky Garden 12:00</span>
+            </div>
             <div class="flex flex-col text-right">
-                <span class="text-[10px] uppercase tracking-widest text-neutral-500">Base Hotel</span>
+                <span class="text-[10px] font-mono-data uppercase tracking-widest text-neutral-500">Base Hotel</span>
                 <span class="font-bold tracking-tight">DoubleTree Victoria</span>
             </div>
         </div>
     </header>
 
-    <!-- HOTEL BASE CARD (Overlap fixed with clean top spacing) -->
-    <section id="hotel" class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 relative z-40 reveal">
-        <div class="bg-[#FAF8F5] rounded-2xl shadow-lg border border-black/10 p-5 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 card-hover">
-            <div class="flex items-start gap-4">
-                <div class="w-12 h-12 rounded-xl bg-[#B22222]/10 text-[#B22222] flex items-center justify-center shrink-0">
-                    <i data-lucide="bed-double" class="w-5 h-5 stroke-[1.5]"></i>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-[10px] font-bold uppercase tracking-widest bg-[#1A1A1A] text-white px-2.5 py-0.5 rounded-full">Hotel Base</span>
-                        <span class="text-xs text-neutral-500 font-medium">Victoria Station • Zone 1</span>
+    <!-- ======================================================================
+         BENTO GRID: CENTRO DE MANDO DEL VIAJE (HOTEL + CONVERSOR £→€ + MÉTRICAS)
+         ====================================================================== -->
+    <section id="centro-mando" class="relative z-10 scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-6 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+            <div>
+                <span class="font-mono-data text-[11px] font-bold uppercase tracking-[0.24em] text-[#B22222]">01 / Centro de Mando</span>
+                <h2 class="font-poster text-3xl sm:text-4xl text-[#121417] mt-1.5">VUESTRA BASE EN LONDRES</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-neutral-600 max-w-md">
+                Todo lo imprescindible a un toque: cómo volver al hotel, progreso de la ruta y cambio rápido de libras a euros.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+            <!-- BENTO 1: Hotel Base (7 columnas) -->
+            <div class="lg:col-span-7 editorial-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-[#B22222] text-white flex items-center justify-center shrink-0 shadow-md shadow-red-900/20">
+                            <i data-lucide="bed-double" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="font-mono-data text-[10px] font-bold uppercase tracking-widest bg-[#121417] text-white px-2.5 py-0.5 rounded-full">Hotel Base</span>
+                                <span class="font-mono-data text-[11px] text-neutral-500 font-medium">Victoria Station • Zone 1</span>
+                            </div>
+                            <h3 class="text-lg sm:text-2xl font-bold text-[#121417] mt-1.5 leading-snug">
+                                DoubleTree by Hilton Hotel London - Victoria
+                            </h3>
+                            <p class="text-sm text-neutral-600 mt-1 leading-relaxed">
+                                2 Bridge Pl, London SW1V 1QA — A 2 min andando del tren de Gatwick y perfecto para salir a pie hacia Westminster.
+                            </p>
+                        </div>
                     </div>
-                    <h2 class="text-lg sm:text-xl font-bold text-[#1A1A1A] mt-1">DoubleTree by Hilton Hotel London - Victoria</h2>
-                    <p class="text-sm text-neutral-600 mt-0.5">2 Bridge Pl, London SW1V 1QA — Ubicación perfecta para ir andando al centro o coger metro directo.</p>
+                </div>
+
+                <!-- Botones de acción rápida del Hotel -->
+                <div class="flex flex-wrap gap-2.5 pt-4 border-t border-black/10">
+                    <a href="https://www.google.com/maps/search/?api=1&query=DoubleTree+by+Hilton+Hotel+London+Victoria"
+                       target="_blank" rel="noopener noreferrer"
+                       class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#121417] text-white text-xs font-semibold hover:bg-[#B22222] transition-colors">
+                        <i data-lucide="map" class="w-4 h-4"></i> Google Maps
+                    </a>
+                    <a href="https://citymapper.com/directions?endcoord=51.4952,-0.1422&endname=DoubleTree%20by%20Hilton%20Victoria"
+                       target="_blank" rel="noopener noreferrer"
+                       class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#27AE60] text-white text-xs font-semibold hover:bg-[#219150] transition-colors">
+                        <i data-lucide="navigation" class="w-4 h-4"></i> Citymapper
+                    </a>
+                    <button type="button"
+                            onclick="copyText('DoubleTree by Hilton London Victoria, 2 Bridge Pl, London SW1V 1QA', 'Dirección del hotel copiada')"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-black/[0.05] hover:bg-black/[0.1] text-[#121417] text-xs font-semibold transition-colors cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar dirección
+                    </button>
                 </div>
             </div>
-            <div class="flex flex-wrap gap-2.5 w-full md:w-auto shrink-0">
-                <a href="https://www.google.com/maps/search/?api=1&query=DoubleTree+by+Hilton+Hotel+London+Victoria" target="_blank" rel="noopener noreferrer"
-                   class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1A1A1A] text-white text-xs font-semibold hover:bg-neutral-800 transition-colors">
-                    <i data-lucide="map" class="w-4 h-4"></i> Google Maps
-                </a>
-                <a href="https://citymapper.com/directions?endcoord=51.4952,-0.1422&endname=DoubleTree%20by%20Hilton%20Victoria" target="_blank" rel="noopener noreferrer"
-                   class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#27AE60] text-white text-xs font-semibold hover:bg-[#219150] transition-colors">
-                    <i data-lucide="navigation" class="w-4 h-4"></i> Citymapper
-                </a>
+
+            <!-- BENTO 2: Conversor Rápido £ → € (5 columnas) -->
+            <div id="conversor" class="scroll-mt-24 lg:col-span-5 bg-[#121417] text-white rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-xl border border-black/20 relative overflow-hidden">
+                <div class="pointer-events-none absolute -top-14 -right-14 w-44 h-44 rounded-full bg-[#B22222]/30 blur-3xl"></div>
+
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono-data text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300 inline-flex items-center gap-1.5">
+                            <i data-lucide="coins" class="w-3.5 h-3.5"></i> Conversor de Bolsillo
+                        </span>
+                        <span class="font-mono-data text-[10px] text-white/55">1 £ ≈ 1.20 €</span>
+                    </div>
+                    <h3 class="text-lg font-bold mt-2">¿Cuánto son estas libras?</h3>
+
+                    <!-- Input GBP + Resultado EUR -->
+                    <div class="mt-4 grid grid-cols-2 gap-3 items-center">
+                        <div class="bg-white/10 border border-white/15 rounded-2xl px-3.5 py-2.5 focus-within:border-amber-300 transition-colors">
+                            <label for="gbp-input" class="block font-mono-data text-[10px] uppercase tracking-wider text-white/60">Libras (GBP)</label>
+                            <div class="flex items-center gap-1 mt-0.5">
+                                <span class="font-mono-data text-lg font-bold text-amber-300">£</span>
+                                <input id="gbp-input"
+                                       type="number"
+                                       inputmode="decimal"
+                                       min="0"
+                                       step="0.5"
+                                       value="15"
+                                       oninput="updateCurrency()"
+                                       class="w-full bg-transparent text-white font-mono-data text-xl font-bold focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="bg-[#B22222]/25 border border-[#B22222]/50 rounded-2xl px-3.5 py-2.5">
+                            <span class="block font-mono-data text-[10px] uppercase tracking-wider text-amber-200/80">Aprox. Euros</span>
+                            <div class="flex items-baseline gap-1 mt-0.5">
+                                <span id="eur-output" class="font-mono-data text-xl font-bold text-white">18.00</span>
+                                <span class="font-mono-data text-sm font-semibold text-amber-300">€</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Presets rápidos (café, bus, comida, souvenir) -->
+                <div class="relative z-10 mt-4 pt-3.5 border-t border-white/10 flex flex-wrap gap-1.5">
+                    <button type="button" onclick="setGbpPreset(1.75)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-mono-data transition-colors cursor-pointer">Bus £1.75</button>
+                    <button type="button" onclick="setGbpPreset(4.5)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-mono-data transition-colors cursor-pointer">Café £4.50</button>
+                    <button type="button" onclick="setGbpPreset(15)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-mono-data transition-colors cursor-pointer">Comida £15</button>
+                    <button type="button" onclick="setGbpPreset(30)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-mono-data transition-colors cursor-pointer">Tienda £30</button>
+                </div>
+            </div>
+
+            <!-- BENTO 3: Fila inferior de 4 métricas clave -->
+            <div class="lg:col-span-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                <div class="editorial-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-[#B22222]/10 text-[#B22222] flex items-center justify-center shrink-0">
+                        <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-mono-data text-[10px] font-bold uppercase tracking-widest text-neutral-500">Fechas</p>
+                        <p class="text-sm sm:text-base font-bold text-[#121417]">01 — 02 Enero</p>
+                    </div>
+                </div>
+
+                <div class="editorial-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-[#121417]/10 text-[#121417] flex items-center justify-center shrink-0">
+                        <i data-lucide="train-front" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-mono-data text-[10px] font-bold uppercase tracking-widest text-neutral-500">Aeropuerto</p>
+                        <p class="text-sm sm:text-base font-bold text-[#121417]">Gatwick ~30 min</p>
+                    </div>
+                </div>
+
+                <div class="editorial-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="bus" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-mono-data text-[10px] font-bold uppercase tracking-widest text-neutral-500">Bus Clave</p>
+                        <p class="text-sm sm:text-base font-bold text-[#121417]">Línea 24 • Big Ben</p>
+                    </div>
+                </div>
+
+                <div class="editorial-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="trees" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-mono-data text-[10px] font-bold uppercase tracking-widest text-neutral-500">Reserva Día 2</p>
+                        <p class="text-sm sm:text-base font-bold text-[#121417]">Sky Garden 12:00</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- PARALLAX QUOTE SECTION -->
-    <section class="parallax-banner w-full py-28 sm:py-36 my-16 flex items-center justify-center px-4 text-center relative overflow-hidden">
-        <div class="max-w-4xl mx-auto relative z-10">
-            <span class="inline-block text-xs font-bold uppercase tracking-[0.35em] text-amber-300 mb-4">
-                ✦ Regla de oro del viaje ✦
-            </span>
-            <h2 class="font-poster text-white text-4xl sm:text-6xl md:text-7xl tracking-tight drop-shadow-xl leading-none">
+    <!-- ======================================================================
+         MANIFIESTO PARALLAX: REGLA DE ORO DEL VIAJE
+         ====================================================================== -->
+    <section class="relative z-10 parallax-banner w-full py-24 sm:py-36 my-14 flex items-center justify-center px-4 text-center overflow-hidden">
+        <div class="max-w-4xl mx-auto relative z-10 reveal px-4">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[11px] font-mono-data font-bold uppercase tracking-[0.28em] text-amber-300 mb-6">
+                <span>✦</span>
+                <span>Regla de oro del viaje</span>
+                <span>✦</span>
+            </div>
+            <h2 class="font-poster text-white text-4xl sm:text-6xl md:text-7xl tracking-tight drop-shadow-2xl leading-[0.92]">
                 LO QUE DIGA <br class="sm:hidden"> MI <span class="text-amber-300">CHATY.</span>
             </h2>
-            <p class="font-editorial italic text-white/90 text-lg sm:text-2xl mt-5 max-w-xl mx-auto">
-                "Por muchos mapas que miremos, en Londres se hace lo que ella mande."
+            <p class="font-editorial italic text-white/90 text-lg sm:text-2xl mt-6 max-w-xl mx-auto leading-relaxed">
+                «Por muchos mapas que miremos, en Londres se hace lo que ella mande.»
             </p>
         </div>
     </section>
 
-    <!-- TRANSPORTE: GATWICK -> VICTORIA + BUS BIG BEN -->
-    <section id="transporte" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+    <!-- ======================================================================
+         TRANSPORTE ESTILO SEÑALÉTICA LONDRES (TfL)
+         ====================================================================== -->
+    <section id="transporte" class="relative z-10 scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 pb-16 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+                <span class="font-mono-data text-[11px] font-bold uppercase tracking-[0.24em] text-[#B22222]">02 / Logística Exprés</span>
+                <h2 class="font-poster text-3xl sm:text-5xl text-[#121417] mt-1.5">TREN &amp; BUS ROJO</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-neutral-600 max-w-md">
+                Sin complicaciones de billetes físicos: llegad directos a Victoria y moveos en bus rojo con contactless.
+            </p>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Gatwick Train Card -->
-            <div class="bg-[#FAF8F5] rounded-2xl border border-black/10 p-6 shadow-sm flex flex-col justify-between">
+            <!-- Tarjeta Tren Gatwick -> Victoria -->
+            <div class="editorial-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6">
                 <div>
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest bg-[#B22222] text-white px-3 py-1 rounded-full">
-                            <i data-lucide="train-front" class="w-3.5 h-3.5"></i> Aeropuerto Gatwick → Victoria
+                    <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+                        <span class="inline-flex items-center gap-1.5 font-mono-data text-[10px] font-bold uppercase tracking-widest bg-[#B22222] text-white px-3 py-1 rounded-full">
+                            <i data-lucide="train-front" class="w-3.5 h-3.5"></i> Gatwick → London Victoria
                         </span>
-                        <span class="text-xs font-bold text-neutral-500">~30-35 min</span>
+                        <span class="font-mono-data text-xs font-bold text-neutral-500">30–35 MIN</span>
                     </div>
-                    <h3 class="text-xl font-bold text-[#1A1A1A]">Tren Oficial a Estación Victoria</h3>
+
+                    <h3 class="text-xl sm:text-2xl font-bold text-[#121417]">Tren Oficial a Estación Victoria</h3>
                     <p class="text-sm text-neutral-600 mt-2 leading-relaxed">
-                        Desde la estación de tren de <strong>Gatwick Airport</strong> podéis ir directos a <strong>London Victoria</strong> (a 2 min andando del DoubleTree):
-                        <br>• <strong>Gatwick Express</strong>: Directo sin paradas (30 min).
-                        <br>• <strong>Southern Railway</strong>: Casi igual de rápido (35 min) y suele ser más barato.
+                        Desde la estación ferroviaria de <strong>Gatwick Airport</strong> os dejáis caer directamente en <strong>London Victoria</strong>, a 2 minutos andando del DoubleTree.
                     </p>
+
+                    <!-- Comparativa visual limpia -->
+                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="rounded-2xl bg-black/[0.03] border border-black/10 p-3.5">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-[#121417]">Gatwick Express</span>
+                                <span class="font-mono-data text-[11px] font-bold text-[#B22222]">30 min</span>
+                            </div>
+                            <p class="text-xs text-neutral-600 mt-1">Servicio directo sin paradas intermedias.</p>
+                        </div>
+                        <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200/80 p-3.5">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-[#121417]">Southern Railway</span>
+                                <span class="font-mono-data text-[11px] font-bold text-emerald-700">35 min</span>
+                            </div>
+                            <p class="text-xs text-neutral-700 mt-1">Casi igual de rápido y suele ser más económico.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="mt-5 flex flex-wrap gap-2.5">
+
+                <div class="flex flex-wrap gap-2.5 pt-4 border-t border-black/10">
                     <a href="https://www.gatwickexpress.com/" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#B22222] text-white text-xs font-bold hover:bg-red-800 transition-colors">
-                        <i data-lucide="ticket" class="w-3.5 h-3.5"></i> Web Oficial Gatwick Express
+                       class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#B22222] text-white text-xs font-bold hover:bg-[#8F1A1A] transition-colors">
+                        <i data-lucide="ticket" class="w-3.5 h-3.5"></i> Gatwick Express
                     </a>
                     <a href="https://www.southernrailway.com/" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1A1A1A] text-white text-xs font-bold hover:bg-neutral-800 transition-colors">
-                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Web Oficial Southern
+                       class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#121417] text-white text-xs font-bold hover:bg-neutral-800 transition-colors">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Southern Railway
                     </a>
                 </div>
             </div>
 
-            <!-- Big Ben Bus & Contactless Card -->
-            <div class="bg-[#FAF8F5] rounded-2xl border border-black/10 p-6 shadow-sm flex flex-col justify-between">
+            <!-- Tarjeta Bus Rojo + Selector interactivo de líneas -->
+            <div class="editorial-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
                 <div>
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest bg-[#1A1A1A] text-white px-3 py-1 rounded-full">
-                            <i data-lucide="bus" class="w-3.5 h-3.5"></i> Bus Rojo • Big Ben
+                    <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+                        <span class="inline-flex items-center gap-1.5 font-mono-data text-[10px] font-bold uppercase tracking-widest bg-[#121417] text-white px-3 py-1 rounded-full">
+                            <i data-lucide="bus" class="w-3.5 h-3.5"></i> Double Decker • Contactless
                         </span>
-                        <span class="text-xs font-bold text-[#B22222]">Sin tarjeta especial</span>
+                        <span class="font-mono-data text-xs font-bold text-emerald-700">APPLE / GOOGLE PAY</span>
                     </div>
-                    <h3 class="text-xl font-bold text-[#1A1A1A]">Líneas de Bus por el Big Ben &amp; Pagos</h3>
+
+                    <h3 class="text-xl sm:text-2xl font-bold text-[#121417]">Líneas por el Big Ben &amp; Bus 24</h3>
                     <p class="text-sm text-neutral-600 mt-2 leading-relaxed">
-                        Las líneas de autobús rojo de dos pisos que pasan justo por delante del <strong>Big Ben / Westminster Bridge</strong> son:
+                        Estas son las líneas icónicas de bus rojo de dos pisos que pasan frente al <strong>Big Ben / Westminster Bridge</strong>. Tocad una línea para ver su detalle:
                     </p>
-                    <div class="flex flex-wrap gap-2 mt-3">
-                        <span class="px-3 py-1 rounded-lg bg-[#B22222] text-white font-poster text-sm">12</span>
-                        <span class="px-3 py-1 rounded-lg bg-[#B22222] text-white font-poster text-sm">88</span>
-                        <span class="px-3 py-1 rounded-lg bg-[#B22222] text-white font-poster text-sm">159</span>
-                        <span class="px-3 py-1 rounded-lg bg-[#B22222] text-white font-poster text-sm">453</span>
+
+                    <!-- Placas de autobús interactivas -->
+                    <div class="flex flex-wrap gap-2 mt-4" role="group" aria-label="Líneas de autobús rojo">
+                        <button type="button" onclick="selectBusLine('12')" data-bus="12" class="bus-pill px-4 py-2 rounded-xl bg-white border border-black/15 text-[#121417] font-poster text-base hover:border-[#B22222] transition-all cursor-pointer">12</button>
+                        <button type="button" onclick="selectBusLine('24')" data-bus="24" class="bus-pill px-4 py-2 rounded-xl bg-[#B22222] border border-[#B22222] text-white font-poster text-base shadow-md shadow-red-900/20 transition-all cursor-pointer">24 ★</button>
+                        <button type="button" onclick="selectBusLine('88')" data-bus="88" class="bus-pill px-4 py-2 rounded-xl bg-white border border-black/15 text-[#121417] font-poster text-base hover:border-[#B22222] transition-all cursor-pointer">88</button>
+                        <button type="button" onclick="selectBusLine('159')" data-bus="159" class="bus-pill px-4 py-2 rounded-xl bg-white border border-black/15 text-[#121417] font-poster text-base hover:border-[#B22222] transition-all cursor-pointer">159</button>
+                        <button type="button" onclick="selectBusLine('453')" data-bus="453" class="bus-pill px-4 py-2 rounded-xl bg-white border border-black/15 text-[#121417] font-poster text-base hover:border-[#B22222] transition-all cursor-pointer">453</button>
                     </div>
-                    <p class="text-xs text-neutral-600 mt-3 bg-emerald-50 border border-emerald-200 rounded-xl p-3">
-                        <strong>¿Hay que comprar tarjeta especial (Oyster)? ¡NO!</strong> Podéis pagar directamente con vuestra tarjeta bancaria <strong>contactless / Apple Pay / Google Pay</strong>. Recordad usar siempre la misma tarjeta para que se aplique el tope diario automático (Daily Cap).
-                    </p>
+
+                    <!-- Panel de información dinámica de la línea seleccionada -->
+                    <div id="bus-line-info" class="mt-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 p-3.5 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                        <strong class="font-bold text-[#B22222]">Línea 24 (Clave Día 2):</strong> Pasa por Victoria, Westminster y Trafalgar Square; perfecta para arrancar hacia <strong>Sky Garden</strong>. Subid arriba delante para vistas panorámicas.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 flex items-center gap-3 text-xs text-emerald-950">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="smartphone-nfc" class="w-4 h-4"></i>
+                    </div>
+                    <span><strong>Sin tarjeta Oyster:</strong> acercad directamente vuestra tarjeta bancaria contactless, Apple Pay o Google Pay al lector amarillo al subir.</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- MAIN ITINERARY SECTION -->
-    <section id="itinerario" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#B22222]">Planificador Oficial</span>
-            <h2 class="font-poster text-3xl sm:text-5xl text-[#1A1A1A] mt-2">VUESTRO ITINERARIO</h2>
-            <p class="text-neutral-600 text-sm sm:text-base mt-3">
-                Diseñado para combinar los momentos clave (Desfile de Año Nuevo, Covent Garden, Luces y Sky Garden) con los rincones más fotogénicos de Londres.
+    <!-- ======================================================================
+         ITINERARIO INTERACTIVO ESTILO LÍNEA DE METRO (CHECKABLE + PROGRESO)
+         ====================================================================== -->
+    <section id="itinerario" class="relative z-10 scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 pb-16 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="font-mono-data text-[11px] font-bold uppercase tracking-[0.24em] text-[#B22222]">03 / Planificador Oficial</span>
+            <h2 class="font-poster text-3xl sm:text-5xl text-[#121417] mt-1.5">VUESTRO ITINERARIO</h2>
+            <p class="text-neutral-600 text-sm sm:text-base mt-3 leading-relaxed">
+                Cada parada tiene enlaces directos a Google Maps y Citymapper. Tocad el círculo de cada estación para ir marcando vuestro recorrido.
             </p>
         </div>
 
-        <!-- Day Selector Tabs -->
-        <div class="flex flex-wrap justify-center gap-3 mb-10">
-            <button id="btn-day1" onclick="switchDay('day1')" class="tab-btn active px-6 py-3 rounded-full border border-black/15 bg-white text-sm font-bold text-[#1A1A1A] transition-all cursor-pointer hover:border-[#B22222]">
-                Día 1 • Año Nuevo (01 Ene)
-            </button>
-            <button id="btn-day2" onclick="switchDay('day2')" class="tab-btn px-6 py-3 rounded-full border border-black/15 bg-white text-sm font-bold text-[#1A1A1A] transition-all cursor-pointer hover:border-[#B22222]">
-                Día 2 • Sky Garden (02 Ene)
-            </button>
+        <!-- Selector de Días + Barra de Progreso del Día -->
+        <div class="max-w-3xl mx-auto mb-8 flex flex-col items-center gap-5">
+            <div class="inline-flex p-1.5 rounded-full bg-white/80 border border-black/10 shadow-sm gap-1.5 flex-wrap justify-center" role="tablist" aria-label="Días del itinerario">
+                <button type="button" id="btn-day1" role="tab" aria-selected="true" onclick="switchDay('day1')"
+                        class="tab-btn active px-5 sm:px-7 py-2.5 rounded-full border border-transparent text-xs sm:text-sm font-bold text-[#121417] transition-all cursor-pointer">
+                    Día 1 • Año Nuevo (01 Ene)
+                </button>
+                <button type="button" id="btn-day2" role="tab" aria-selected="false" onclick="switchDay('day2')"
+                        class="tab-btn px-5 sm:px-7 py-2.5 rounded-full border border-transparent text-xs sm:text-sm font-bold text-[#121417] transition-all cursor-pointer">
+                    Día 2 • Sky Garden (02 Ene)
+                </button>
+            </div>
+
+            <!-- Indicador de progreso interactivo -->
+            <div class="w-full bg-[#FAF8F4] border border-black/10 rounded-2xl px-4 py-3 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B22222]"></span>
+                    <span id="day-progress-label" class="font-mono-data text-xs font-semibold text-[#121417]">0 de 6 paradas completadas</span>
+                </div>
+                <div class="flex-1 max-w-[180px] h-2 rounded-full bg-black/10 overflow-hidden">
+                    <div id="day-progress-bar" class="h-full bg-gradient-to-r from-[#B22222] to-amber-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+            </div>
         </div>
 
-        <!-- Dynamic Timeline Container -->
-        <div id="timeline-container" class="space-y-5">
-            <!-- Populated by JavaScript -->
+        <!-- Contenedor dinámico del Timeline estilo Tube -->
+        <div id="timeline-container" class="relative tube-line space-y-5 pl-12 sm:pl-14">
+            <!-- Rellenado dinámicamente con JavaScript -->
         </div>
     </section>
 
-    <!-- CHINATOWN VIRAL TIKTOK TOUR (HERMI) -->
-    <section id="chinatown" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <div class="bg-[#FAF8F5] rounded-3xl border border-[#B22222]/25 p-6 sm:p-8 shadow-md">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <!-- ======================================================================
+         BOCADILLO DE CÓMIC INTERACTIVO: ANA Y VÍCTOR
+         ====================================================================== -->
+    <section class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-10 reveal">
+        <div class="comic-bubble rounded-3xl px-6 py-5 sm:px-8 sm:py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+            <div class="flex items-center gap-4 sm:gap-5">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#B22222] text-white flex items-center justify-center shrink-0 border-2 border-[#121417] shadow-[3px_3px_0px_#121417]">
+                    <i data-lucide="camera" class="w-6 h-6"></i>
+                </div>
                 <div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#B22222]">
-                        <i data-lucide="utensils" class="w-3.5 h-3.5"></i> Especial Hermi • TikTok Viral
+                    <span class="inline-block font-mono-data text-[10px] font-bold uppercase tracking-[0.2em] bg-amber-300 text-[#121417] px-2.5 py-0.5 rounded-full border border-[#121417]">
+                        Misión Oficial
                     </span>
-                    <h2 class="font-poster text-3xl sm:text-4xl text-[#1A1A1A] mt-2">CHINATOWN: LOS 3 PUESTOS VIRALES</h2>
-                    <p class="text-sm text-neutral-600 mt-2 max-w-2xl">
-                        Parada obligatoria para que Hermi pruebe los tres bocados más virales de TikTok en el corazón de Chinatown (Gerrard Street &amp; Wardour Street).
+                    <p class="font-editorial font-semibold text-lg sm:text-2xl text-[#121417] mt-1.5 leading-snug">
+                        Ana y Víctor: <span class="italic font-normal">Queremos una foto con los gorros londinenses.</span>
                     </p>
                 </div>
-                <a href="https://www.google.com/maps/search/?api=1&query=Chinatown+London" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1A1A1A] text-white text-xs font-bold hover:bg-[#B22222] transition-colors shrink-0">
-                    <i data-lucide="map-pin" class="w-4 h-4"></i> Ir a Chinatown
-                </a>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div class="bg-white rounded-2xl p-5 border border-black/10 flex flex-col justify-between">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-widest text-[#B22222]">Viral #1 • Dulce</span>
-                        <h3 class="font-bold text-lg text-[#1A1A1A] mt-1">Bubblewrap Waffle</h3>
-                        <p class="text-xs text-neutral-600 mt-1.5 leading-relaxed">El famoso gofre de burbujas estilo Hong Kong relleno de helado, fruta fresca y toppings. Superfotogénico para el móvil.</p>
-                    </div>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Bubblewrap+London+Wardour+Street" target="_blank" class="mt-4 text-xs font-bold text-[#B22222] hover:underline inline-flex items-center gap-1">Ver en Maps <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
-                </div>
-                <div class="bg-white rounded-2xl p-5 border border-black/10 flex flex-col justify-between">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-widest text-[#B22222]">Viral #2 • Salado</span>
-                        <h3 class="font-bold text-lg text-[#1A1A1A] mt-1">Bun House</h3>
-                        <p class="text-xs text-neutral-600 mt-1.5 leading-relaxed">Bollitos bao esponjosos al vapor rellenos de cerdo, ternera o crema dulce. Uno de los favoritos absolutos de TikTok.</p>
-                    </div>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Bun+House+London+Lisle+Street" target="_blank" class="mt-4 text-xs font-bold text-[#B22222] hover:underline inline-flex items-center gap-1">Ver en Maps <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
-                </div>
-                <div class="bg-white rounded-2xl p-5 border border-black/10 flex flex-col justify-between">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-widest text-[#B22222]">Viral #3 • Panadería</span>
-                        <h3 class="font-bold text-lg text-[#1A1A1A] mt-1">Chinatown Bakery (Taiyaki)</h3>
-                        <p class="text-xs text-neutral-600 mt-1.5 leading-relaxed">Famosa por su escaparate de pececitos Taiyaki recién hechos rellenos de crema pastelera o chocolate y sus bollos de melón.</p>
-                    </div>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Chinatown+Bakery+Newport+Place+London" target="_blank" class="mt-4 text-xs font-bold text-[#B22222] hover:underline inline-flex items-center gap-1">Ver en Maps <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
-                </div>
-            </div>
+
+            <button type="button"
+                    id="hat-mission-btn"
+                    onclick="toggleHatMission()"
+                    class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#121417] text-white text-xs font-bold hover:bg-[#B22222] transition-colors cursor-pointer">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span id="hat-mission-text">¡Foto hecha!</span>
+            </button>
         </div>
     </section>
 
-    <!-- PHOTOGENIC SPOTS & MARKETS SECTION -->
-    <section id="fotos" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-        <div class="mb-10">
-            <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#B22222]">Imprescindibles</span>
-            <h2 class="font-poster text-3xl sm:text-5xl text-[#1A1A1A] mt-2">PHOTO SPOTS, MERCADILLOS &amp; SECRETOS</h2>
-        </div>
-
-        <!-- Carousel Container with Arrow Buttons -->
-        <div class="relative group/carousel">
-            <button onclick="scrollSpots(-1)" aria-label="Anterior"
-                    class="hidden sm:flex absolute -left-4 lg:-left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#FAF8F5] border border-black/15 text-[#1A1A1A] shadow-lg items-center justify-center hover:bg-[#B22222] hover:text-white hover:border-[#B22222] transition-all cursor-pointer">
-                <i data-lucide="chevron-left" class="w-5 h-5"></i>
-            </button>
-
-            <div id="spots-grid" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar gap-6 pb-4">
-                <!-- Populated by JavaScript -->
+    <!-- ======================================================================
+         GALERÍA EDITORIAL DE PHOTO SPOTS & MERCADILLOS
+         ====================================================================== -->
+    <section id="fotos" class="relative z-10 scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 pb-16 pt-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+            <div>
+                <span class="font-mono-data text-[11px] font-bold uppercase tracking-[0.24em] text-[#B22222]">04 / Galería &amp; Rincones</span>
+                <h2 class="font-poster text-3xl sm:text-5xl text-[#121417] mt-1.5">PHOTO SPOTS</h2>
             </div>
 
-            <button onclick="scrollSpots(1)" aria-label="Siguiente"
-                    class="hidden sm:flex absolute -right-4 lg:-right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#FAF8F5] border border-black/15 text-[#1A1A1A] shadow-lg items-center justify-center hover:bg-[#B22222] hover:text-white hover:border-[#B22222] transition-all cursor-pointer">
-                <i data-lucide="chevron-right" class="w-5 h-5"></i>
-            </button>
+            <!-- Filtros con contador dinámico -->
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar Photo Spots">
+                <button type="button" data-filter="all" onclick="renderSpots('all')"
+                        class="spot-filter-btn active px-4 py-2 rounded-full text-xs font-bold bg-white border border-black/15 text-[#121417] hover:border-[#B22222] transition-colors cursor-pointer">
+                    Todos (6)
+                </button>
+                <button type="button" data-filter="foto" onclick="renderSpots('foto')"
+                        class="spot-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white border border-black/15 text-[#121417] hover:border-[#B22222] transition-colors cursor-pointer">
+                    Fotos (3)
+                </button>
+                <button type="button" data-filter="mercado" onclick="renderSpots('mercado')"
+                        class="spot-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white border border-black/15 text-[#121417] hover:border-[#B22222] transition-colors cursor-pointer">
+                    Comida &amp; Ambiente (1)
+                </button>
+                <button type="button" data-filter="secreto" onclick="renderSpots('secreto')"
+                        class="spot-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white border border-black/15 text-[#121417] hover:border-[#B22222] transition-colors cursor-pointer">
+                    Miradores &amp; Cultura (2)
+                </button>
+            </div>
         </div>
 
-        <!-- Mobile Arrow Controls -->
-        <div class="flex sm:hidden justify-center gap-3 mt-4">
-            <button onclick="scrollSpots(-1)" aria-label="Anterior"
-                    class="w-11 h-11 rounded-full bg-[#FAF8F5] border border-black/15 text-[#1A1A1A] shadow-sm flex items-center justify-center active:bg-[#B22222] active:text-white transition-colors">
+        <div class="relative">
+            <div id="spots-grid" class="flex gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4">
+                <!-- Rellenado dinámicamente con JavaScript -->
+            </div>
+
+            <!-- Flechas de carrusel en escritorio -->
+            <button type="button" onclick="scrollSpots(-1)" aria-label="Ver spots anteriores"
+                    class="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-[#121417] text-white hover:bg-[#B22222] transition-colors shadow-xl cursor-pointer absolute -left-5 top-1/2 -translate-y-1/2 z-10">
                 <i data-lucide="chevron-left" class="w-5 h-5"></i>
             </button>
-            <button onclick="scrollSpots(1)" aria-label="Siguiente"
-                    class="w-11 h-11 rounded-full bg-[#FAF8F5] border border-black/15 text-[#1A1A1A] shadow-sm flex items-center justify-center active:bg-[#B22222] active:text-white transition-colors">
+
+            <button type="button" onclick="scrollSpots(1)" aria-label="Ver siguientes spots"
+                    class="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-[#121417] text-white hover:bg-[#B22222] transition-colors shadow-xl cursor-pointer absolute -right-5 top-1/2 -translate-y-1/2 z-10">
                 <i data-lucide="chevron-right" class="w-5 h-5"></i>
             </button>
         </div>
     </section>
 
-    <!-- FRASES DE FAMOSOS INGLESES (AUTO-GENERATOR) -->
-    <section class="max-w-4xl mx-auto px-4 sm:px-6 pb-12">
-        <div class="bg-[#1A1A1A] text-white rounded-3xl p-7 sm:p-10 text-center shadow-xl relative overflow-hidden">
-            <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.3em] text-amber-300">
-                <i data-lucide="quote" class="w-3.5 h-3.5"></i> Voz Británica Popular
-            </span>
-            <p id="english-quote-text" class="font-editorial italic text-xl sm:text-3xl mt-4 leading-snug text-white">
-                "¿Habéis visto mi estación? El andén 9 y ¾ os espera en King's Cross."
-            </p>
-            <p id="english-quote-author" class="text-xs font-bold uppercase tracking-widest text-amber-300 mt-3">
-                — Harry Potter
-            </p>
-            <button onclick="nextQuote()" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B22222] text-white text-xs font-bold hover:bg-red-700 transition-colors cursor-pointer">
-                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Otra frase inglesa
-            </button>
+    <!-- ======================================================================
+         SECCIÓN EDITORIAL: FRASES CÉLEBRES INGLESAS
+         ====================================================================== -->
+    <section id="frases" class="relative z-10 scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 pb-16 reveal">
+        <div class="bg-[#121417] text-[#FAF8F4] rounded-[2rem] p-7 sm:p-11 md:p-14 border border-black/20 shadow-2xl relative overflow-hidden">
+            <!-- Detalles ambientales sutiles -->
+            <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#B22222]/25 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl"></div>
+
+            <!-- Cabecera de la sección -->
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-white/10">
+                <div>
+                    <span class="font-mono-data text-[11px] font-bold uppercase tracking-[0.24em] text-amber-300">
+                        05 / Espíritu Británico
+                    </span>
+                    <h2 class="font-poster text-2xl sm:text-4xl text-white mt-1.5 tracking-tight">
+                        FRASES CÉLEBRES INGLESAS
+                    </h2>
+                </div>
+                <span id="quote-counter" class="font-mono-data text-xs font-semibold text-white/60 bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full self-start sm:self-auto">
+                    01 / 06
+                </span>
+            </div>
+
+            <!-- Cuerpo principal de la cita -->
+            <div id="quote-stage" class="relative z-10 py-8 sm:py-10 transition-opacity duration-300">
+                <div class="font-editorial text-6xl sm:text-7xl text-[#B22222] leading-none select-none -mb-4">“</div>
+                <blockquote id="quote-en" class="font-editorial italic text-2xl sm:text-3xl md:text-4xl text-white leading-snug max-w-4xl">
+                    When a man is tired of London, he is tired of life.
+                </blockquote>
+                <p id="quote-es" class="text-sm sm:text-base text-white/75 mt-4 max-w-3xl leading-relaxed">
+                    «Cuando alguien está cansado de Londres, está cansado de la vida.»
+                </p>
+
+                <div class="mt-6 flex flex-wrap items-center gap-3">
+                    <span class="w-8 h-[2px] bg-amber-400"></span>
+                    <span id="quote-author" class="font-mono-data text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-amber-300">
+                        Samuel Johnson
+                    </span>
+                    <span id="quote-work" class="font-mono-data text-[11px] text-white/50">
+                        • Londres, 1777
+                    </span>
+                </div>
+            </div>
+
+            <!-- Controles de navegación e indicadores -->
+            <div class="relative z-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div id="quote-dots" class="flex items-center gap-2" role="tablist" aria-label="Selector de frases célebres">
+                    <!-- Generado dinámicamente con JS -->
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <button type="button"
+                            onclick="changeQuote(-1)"
+                            aria-label="Frase anterior"
+                            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/10 transition-colors cursor-pointer">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button"
+                            onclick="changeQuote(1)"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B22222] hover:bg-[#8F1A1A] text-white text-xs font-bold tracking-wide transition-colors cursor-pointer">
+                        <span>Siguiente frase</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- TIPS, EMERGENCIAS & GORROS LONDINENSES -->
-    <section id="tips" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+    <!-- ======================================================================
+         TIPS, SALUD Y EMERGENCIAS
+         ====================================================================== -->
+    <section id="tips" class="relative z-10 scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 pb-20 reveal">
         <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#B22222]">Guía de Bolsillo</span>
-            <h2 class="font-poster text-3xl sm:text-4xl text-[#1A1A1A] mt-2">TIPS, SALUD &amp; EMERGENCIAS</h2>
+            <span class="font-mono-data text-[11px] font-bold uppercase tracking-[0.24em] text-[#B22222]">06 / Guía de Bolsillo</span>
+            <h2 class="font-poster text-3xl sm:text-5xl text-[#121417] mt-1.5">TIPS, SALUD &amp; EMERGENCIAS</h2>
         </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-[#FAF8F5] rounded-2xl p-5 border border-black/10">
-                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3">
-                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+            <!-- Card 1: Gorros -->
+            <div class="editorial-card rounded-3xl p-5 flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-[#121417]">¡Los gorros londinenses!</h3>
+                    <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                        Acordaros de poneros los gorros londinenses para las fotos en el Big Ben, el desfile y el Sky Garden. ¡Look británico 100%!
+                    </p>
                 </div>
-                <h3 class="font-bold text-base text-[#1A1A1A]">¡Los gorros londinenses!</h3>
-                <p class="text-xs text-neutral-600 mt-1.5 leading-relaxed">Acordaros de poneros los gorros londinenses para las fotos en el Big Ben, el desfile y el Sky Garden. ¡Look británico 100%!</p>
+                <span class="mt-4 font-mono-data text-[10px] uppercase tracking-widest text-amber-700 font-bold">Dress Code Oficial</span>
             </div>
-            <div class="bg-[#FAF8F5] rounded-2xl p-5 border border-black/10">
-                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3">
-                    <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+
+            <!-- Card 2: TSE -->
+            <div class="editorial-card rounded-3xl p-5 flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+                        <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-[#121417]">Tarjeta Sanitaria (TSE)</h3>
+                    <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                        Llevad la <strong>Tarjeta Sanitaria Europea (TSE)</strong> en vigor (válida en Reino Unido) junto al pasaporte y el seguro de viaje.
+                    </p>
                 </div>
-                <h3 class="font-bold text-base text-[#1A1A1A]">Tarjeta Sanitaria (TSE)</h3>
-                <p class="text-xs text-neutral-600 mt-1.5 leading-relaxed">Llevad la <strong>Tarjeta Sanitaria Europea (TSE)</strong> en vigor (válida en Reino Unido) junto al pasaporte y el seguro de viaje.</p>
+                <span class="mt-4 font-mono-data text-[10px] uppercase tracking-widest text-emerald-700 font-bold">Documentación</span>
             </div>
-            <div class="bg-[#FAF8F5] rounded-2xl p-5 border border-black/10">
-                <div class="w-10 h-10 rounded-xl bg-red-100 text-[#B22222] flex items-center justify-center mb-3">
-                    <i data-lucide="phone-call" class="w-5 h-5"></i>
+
+            <!-- Card 3: Emergencias UK -->
+            <div class="editorial-card rounded-3xl p-5 flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-red-100 text-[#B22222] flex items-center justify-center mb-4">
+                        <i data-lucide="phone-call" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-[#121417]">Emergencias Reino Unido</h3>
+                    <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                        <strong>999</strong> (Policía, ambulancia, bomberos).<br>
+                        <strong>111</strong> (Urgencias médicas no graves del NHS).
+                    </p>
                 </div>
-                <h3 class="font-bold text-base text-[#1A1A1A]">Emergencias Reino Unido</h3>
-                <p class="text-xs text-neutral-600 mt-1.5 leading-relaxed"><strong>999</strong> (Policía, ambulancia, bomberos).<br><strong>111</strong> (Urgencias médicas no graves del NHS).</p>
+                <div class="mt-4 flex gap-2">
+                    <a href="tel:999" class="flex-1 text-center py-1.5 rounded-lg bg-[#B22222]/10 hover:bg-[#B22222] hover:text-white text-[#B22222] font-mono-data text-[11px] font-bold transition-colors">Llamar 999</a>
+                    <a href="tel:111" class="flex-1 text-center py-1.5 rounded-lg bg-black/5 hover:bg-[#121417] hover:text-white text-[#121417] font-mono-data text-[11px] font-bold transition-colors">NHS 111</a>
+                </div>
             </div>
-            <div class="bg-[#FAF8F5] rounded-2xl p-5 border border-black/10">
-                <div class="w-10 h-10 rounded-xl bg-slate-200 text-slate-800 flex items-center justify-center mb-3">
-                    <i data-lucide="landmark" class="w-5 h-5"></i>
+
+            <!-- Card 4: Consulado España -->
+            <div class="editorial-card rounded-3xl p-5 flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-slate-200 text-slate-800 flex items-center justify-center mb-4">
+                        <i data-lucide="landmark" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-[#121417]">Consulado de España</h3>
+                    <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                        20 Draycott Place, London SW3 2RZ.<br>
+                        Emergencia consular: <strong>+44 (0) 7712 764 151</strong>.
+                    </p>
                 </div>
-                <h3 class="font-bold text-base text-[#1A1A1A]">Consulado de España</h3>
-                <p class="text-xs text-neutral-600 mt-1.5 leading-relaxed">20 Draycott Place, London SW3 2RZ.<br>Tel. emergencia consular: <strong>+44 (0) 7712 764 151</strong>.</p>
+                <button type="button"
+                        onclick="copyText('+44 7712 764 151', 'Teléfono del Consulado copiado')"
+                        class="mt-4 w-full inline-flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-black/5 hover:bg-[#121417] hover:text-white text-[#121417] font-mono-data text-[11px] font-bold transition-colors cursor-pointer">
+                    <i data-lucide="copy" class="w-3 h-3"></i> Copiar teléfono
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="border-t border-black/10 py-10 px-4 text-center mt-8">
-        <div class="font-poster text-3xl text-[#B22222] tracking-tight">LONDON</div>
-        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-600 mt-2">
-            Hermi &amp; Dani • Año Nuevo en Londres
-        </p>
-        <p class="text-xs text-neutral-500 mt-4">
-            "Lo que diga mi Chaty." — Hecho con amor y espíritu británico 🇬🇧
-        </p>
+    <!-- ======================================================================
+         FOOTER EDITORIAL
+         ====================================================================== -->
+    <footer class="relative z-10 border-t border-black/10 bg-[#FAF8F4]/85 backdrop-blur-sm py-12 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="font-poster text-4xl text-[#B22222] tracking-tight">LONDON</div>
+            <p class="font-mono-data text-xs font-semibold uppercase tracking-[0.25em] text-neutral-600 mt-2">
+                Hermi &amp; Dani • 01 — 02 Enero • New Year's Edition
+            </p>
+            <p class="font-editorial italic text-sm sm:text-base text-neutral-600 mt-4">
+                «Lo que diga mi Chaty.» — Hecho con amor y espíritu británico 🇬🇧
+            </p>
+        </div>
     </footer>
 
-    <!-- Full-Screen Lightbox Modal for Photo Zoom -->
-    <div id="lightbox" class="fixed inset-0 z-[120] bg-black/80 hidden items-center justify-center p-4 sm:p-8 opacity-0" onclick="closeLightbox()">
-        <button onclick="closeLightbox()" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-[#B22222] text-white flex items-center justify-center transition-colors cursor-pointer" aria-label="Cerrar zoom">
+    <!-- ======================================================================
+         BARRA FLOTANTE INFERIOR PARA MÓVIL (UX APP NATIVA)
+         ====================================================================== -->
+    <div class="md:hidden fixed bottom-4 inset-x-4 z-50 flex justify-center pointer-events-none">
+        <nav aria-label="Accesos rápidos móvil"
+             class="pointer-events-auto bg-[#121417]/92 backdrop-blur-xl text-white border border-white/15 rounded-full px-2.5 py-2 shadow-2xl flex items-center gap-1">
+            <a href="#itinerario" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-[11px] font-semibold hover:bg-white/10 transition-colors">
+                <i data-lucide="route" class="w-3.5 h-3.5 text-amber-300"></i>
+                <span>Ruta</span>
+            </a>
+            <a href="#transporte" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-[11px] font-semibold hover:bg-white/10 transition-colors">
+                <i data-lucide="bus" class="w-3.5 h-3.5 text-amber-300"></i>
+                <span>Bus</span>
+            </a>
+            <a href="#fotos" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-[11px] font-semibold hover:bg-white/10 transition-colors">
+                <i data-lucide="camera" class="w-3.5 h-3.5 text-amber-300"></i>
+                <span>Spots</span>
+            </a>
+            <a href="#conversor" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-[11px] font-semibold hover:bg-white/10 transition-colors">
+                <i data-lucide="coins" class="w-3.5 h-3.5 text-amber-300"></i>
+                <span>£→€</span>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=DoubleTree+by+Hilton+Hotel+London+Victoria"
+               target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11px] font-bold bg-[#B22222] text-white">
+                <i data-lucide="bed-double" class="w-3.5 h-3.5"></i>
+                <span>Hotel</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- ======================================================================
+         LIGHTBOX MODAL CON NAVEGACIÓN ANTERIOR / SIGUIENTE
+         ====================================================================== -->
+    <div id="lightbox"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="lightbox-title"
+         class="fixed inset-0 z-[130] bg-black/85 hidden items-center justify-center p-4 sm:p-8 opacity-0"
+         onclick="closeLightbox()">
+        <!-- Cerrar -->
+        <button type="button"
+                onclick="closeLightbox()"
+                class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-[#B22222] text-white flex items-center justify-center transition-colors cursor-pointer z-20"
+                aria-label="Cerrar zoom">
             <i data-lucide="x" class="w-5 h-5"></i>
         </button>
-        <div class="max-w-4xl w-full flex flex-col items-center gap-4" onclick="event.stopPropagation()">
-            <img id="lightbox-img" src="" alt="" class="max-h-[72vh] w-auto rounded-2xl shadow-2xl border border-white/15 object-cover">
+
+        <!-- Anterior / Siguiente -->
+        <button type="button"
+                onclick="event.stopPropagation(); navigateLightbox(-1)"
+                class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-[#B22222] text-white flex items-center justify-center transition-colors cursor-pointer z-20"
+                aria-label="Foto anterior">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button type="button"
+                onclick="event.stopPropagation(); navigateLightbox(1)"
+                class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-[#B22222] text-white flex items-center justify-center transition-colors cursor-pointer z-20"
+                aria-label="Foto siguiente">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+
+        <div class="max-w-4xl w-full flex flex-col items-center gap-4 px-8" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="" class="max-h-[68vh] w-auto rounded-2xl shadow-2xl border border-white/15 object-cover">
             <div class="text-center text-white">
+                <span id="lightbox-badge" class="inline-block font-mono-data text-[10px] uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full mb-2"></span>
                 <h3 id="lightbox-title" class="font-poster text-2xl sm:text-3xl tracking-tight"></h3>
-                <p id="lightbox-desc" class="text-xs sm:text-sm text-white/80 mt-1 max-w-xl mx-auto"></p>
+                <p id="lightbox-desc" class="text-xs sm:text-sm text-white/80 mt-1.5 max-w-xl mx-auto leading-relaxed"></p>
                 <a id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer"
-                   class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B22222] hover:bg-red-700 text-white text-xs font-bold transition-colors">
+                   class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B22222] hover:bg-[#8F1A1A] text-white text-xs font-bold transition-colors">
                     <i data-lucide="map-pin" class="w-4 h-4"></i> Abrir ubicación en Google Maps
                 </a>
             </div>
         </div>
     </div>
 
-    <!-- JavaScript Data & Logic -->
+    <!-- ======================================================================
+         TOAST DE NOTIFICACIÓN (SIN ALERTAS NATIVAS)
+         ====================================================================== -->
+    <div id="toast"
+         role="status"
+         aria-live="polite"
+         class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-[140] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-[#121417] text-white border border-white/15 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-2.5 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span id="toast-message">Acción completada</span>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         JAVASCRIPT DE LA EXPERIENCIA INTERACTIVA
+         ====================================================================== -->
     <script>
-        // Itinerary Data
+        /* ----------------------------------------------------------------------
+           1. DATOS DEL VIAJE
+           ---------------------------------------------------------------------- */
         const itineraryData = {
             day1: [
                 {
+                    id: "d1-1",
                     time: "08:30",
+                    duration: "~45 min",
                     title: "Salida del Hotel del Aeropuerto de Gatwick → Tren a Victoria",
                     tag: "Traslado Real",
-                    badgeColor: "bg-neutral-800 text-white",
+                    badgeColor: "bg-[#121417] text-white",
                     desc: "Check-out en vuestro hotel de Gatwick, camino a la estación de tren de la terminal y trayecto directo en Gatwick Express (30 min) o Southern Railway (35 min) hasta London Victoria.",
                     tip: "Dejad las maletas en consigna del DoubleTree by Hilton Victoria (a 2 min andando de la estación) aunque todavía no sea la hora del check-in.",
                     googleMaps: "https://www.google.com/maps/dir/Gatwick+Airport/DoubleTree+by+Hilton+Hotel+London+Victoria",
                     citymapper: "https://citymapper.com/directions?endcoord=51.4952,-0.1422&endname=DoubleTree%20by%20Hilton%20Victoria"
                 },
                 {
+                    id: "d1-2",
                     time: "10:15",
+                    duration: "A pie o bus",
                     title: "Maletas en DoubleTree Victoria & Paseo al Centro",
                     tag: "Base",
                     badgeColor: "bg-neutral-800 text-white",
@@ -561,385 +1208,954 @@
                     citymapper: "https://citymapper.com/directions?startcoord=51.4952,-0.1422&startname=DoubleTree%20Victoria&endcoord=51.5080,-0.1281&endname=Trafalgar%20Square"
                 },
                 {
+                    id: "d1-3",
                     time: "12:00",
+                    duration: "Evento 01 Ene",
                     title: "Desfile de Año Nuevo en Trafalgar Square",
                     tag: "Evento Principal",
                     badgeColor: "bg-[#B22222] text-white",
                     desc: "El mítico London's New Year's Day Parade. Bandas de música, carrozas, bailarines y el ambiente más festivo del 1 de enero.",
-                    tip: "Mejor ángulo para fotos: la zona cercana a la escalinata de la National Gallery.",
+                    tip: "Mejor ángulo para fotos: la zona elevada cercana a la escalinata de la National Gallery.",
                     googleMaps: "https://www.google.com/maps/search/?api=1&query=Trafalgar+Square+London",
                     citymapper: "https://citymapper.com/directions?endcoord=51.5080,-0.1281&endname=Trafalgar%20Square"
                 },
                 {
+                    id: "d1-4",
                     time: "14:30",
+                    duration: "Paseo icónico",
                     title: "St. James's Park, Guardia Real & Big Ben",
                     tag: "Photo Spot",
                     badgeColor: "bg-amber-600 text-white",
                     desc: "Paseo post-desfile por el parque hacia Buckingham Palace (nota: el Cambio de Guardia suele ser a las 11:00; el 1 de enero el protagonismo es del desfile). Luego fotos desde el Blue Bridge y la cabina roja con el Big Ben.",
-                    tip: "Las líneas de bus rojo 12, 88, 159 y 453 pasan justo por el Big Ben.",
+                    tip: "Las líneas de bus rojo 12, 24, 88, 159 y 453 pasan justo por delante del Big Ben.",
                     googleMaps: "https://www.google.com/maps/search/?api=1&query=Buckingham+Palace+London",
                     citymapper: "https://citymapper.com/directions?endcoord=51.5014,-0.1419&endname=Buckingham%20Palace"
                 },
                 {
+                    id: "d1-5",
                     time: "16:30",
-                    title: "Neal's Yard & Seven Dials",
-                    tag: "Rincón Fotogénico",
+                    duration: "Foodie stop",
+                    title: "Comida en Chinatown (Gerrard Street)",
+                    tag: "Comida & Viral",
                     badgeColor: "bg-teal-700 text-white",
-                    desc: "Un patio escondido lleno de fachadas de colores vibrantes, cafés acogedores y mucho encanto. Perfecto para un chocolate caliente o un té.",
-                    tip: "A esta hora ya empieza a anochecer y las luces lo hacen aún más mágico.",
-                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Neal's+Yard+London",
-                    citymapper: "https://citymapper.com/directions?endcoord=51.5143,-0.1264&endname=Neal's%20Yard"
+                    desc: "Comida en el corazón de Chinatown probando los puestos virales (Bun House, Bubblewrap Waffle y Chinatown Bakery) bajo los farolillos rojos.",
+                    tip: "Ideal para entrar en calor y recargar pilas antes de las tiendas y las luces nocturnas.",
+                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Chinatown+London",
+                    citymapper: "https://citymapper.com/directions?endcoord=51.5113,-0.1309&endname=Chinatown"
                 },
                 {
+                    id: "d1-6",
                     time: "17:45",
+                    duration: "Atardecer / Noche",
                     title: "Piccadilly Circus, M&M's World & LEGO Store",
                     tag: "Iconic Shopping",
                     badgeColor: "bg-[#B22222] text-white",
-                    desc: "Foto imprescindible con las pantallas gigantes de Piccadilly Circus y parada obligatoria en Leicester Square para entrar en las dos tiendas más divertidas: M&M's World (4 plantas de chocolate) y la LEGO Store (con el Big Ben gigante hecho de piezas).",
-                    tip: "Las dos tiendas están una frente a la otra en Leicester Square, a solo 5 minutos andando de Piccadilly Circus y de Covent Garden.",
-                    googleMaps: "https://www.google.com/maps/dir/Piccadilly+Circus,+London/M%26M's+London/The+LEGO+Store+Leicester+Square,+London",
-                    citymapper: "https://citymapper.com/directions?endcoord=51.5105,-0.1301&endname=M%26M's%20World%20%26%20LEGO%20Store"
-                },
-                {
-                    time: "19:30",
-                    title: "Cena en Covent Garden",
-                    tag: "Cena Especial",
-                    badgeColor: "bg-[#B22222] text-white",
-                    desc: "Disfrutad del ambiente del mercado cubierto iluminado y cenad en uno de sus restaurantes icónicos (Flat Iron, Dishoom o Petersham Nurseries).",
-                    tip: "Si os gusta la carne, Flat Iron tiene una relación calidad-precio brutal y helado gratis al final.",
-                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Covent+Garden+Market+London",
-                    citymapper: "https://citymapper.com/directions?endcoord=51.5117,-0.1240&endname=Covent%20Garden"
-                },
-                {
-                    time: "21:30",
-                    title: "Ruta de las Luces de Navidad",
-                    tag: "Recorrido Nocturno",
-                    badgeColor: "bg-[#0F172A] text-amber-300",
-                    desc: "Paseo desde Covent Garden pasando por Chinatown, Carnaby Street, Regent Street (ángeles luminosos), New Bond Street y Oxford Street.",
-                    tip: "Parada obligatoria en Chinatown para los puestos virales de TikTok de Hermi.",
-                    googleMaps: "https://www.google.com/maps/dir/Covent+Garden,+London/Carnaby+Street,+London/Regent+Street,+London/New+Bond+Street,+London/Oxford+Street,+London",
-                    citymapper: "https://citymapper.com/directions?endcoord=51.5136,-0.1387&endname=Carnaby%20Street"
+                    desc: "Foto imprescindible con las pantallas gigantes de Piccadilly Circus y parada obligatoria en Leicester Square para entrar en M&M's World (4 plantas de chocolate) y la LEGO Store (con el Big Ben gigante de piezas).",
+                    tip: "Ideal para cerrar la tarde con fotos divertidas antes de cenar y volver descansando al hotel.",
+                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Piccadilly+Circus+London",
+                    citymapper: "https://citymapper.com/directions?endcoord=51.5100,-0.1347&endname=Piccadilly%20Circus"
                 }
             ],
             day2: [
                 {
-                    time: "09:15",
-                    title: "Borough Market (Desayuno rápido)",
-                    tag: "Mercadillo Top",
-                    badgeColor: "bg-emerald-700 text-white",
-                    desc: "El mercado gastronómico más famoso y fotogénico de Londres. Imprescindible probar las fresas con chocolate, el sándwich de queso fundido (Kappacasein) o un buen café antes de entrar al museo.",
-                    tip: "Llegar pronto os ahorrará colas y os deja tiempo perfecto para llegar a las 10:00 al museo.",
-                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Borough+Market+London",
-                    citymapper: "https://citymapper.com/directions?endcoord=51.5055,-0.0910&endname=Borough%20Market"
-                },
-                {
-                    time: "10:00",
-                    title: "National Museum (Natural History Museum)",
-                    tag: "Apertura 10:00",
-                    badgeColor: "bg-amber-600 text-white",
-                    desc: "Visita al espectacular museo victoriano en la apertura de las 10:00. Su hall principal (Hintze Hall) con el esqueleto gigante de ballena azul y la zona de dinosaurios son uno de los sitios más fotogénicos de Londres.",
-                    tip: "La entrada general es gratuita, pero conviene reservar hora online para entrar directo sin cola.",
-                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Natural+History+Museum+London",
-                    citymapper: "https://citymapper.com/directions?endcoord=51.4967,-0.1764&endname=Natural%20History%20Museum"
-                },
-                {
-                    time: "12:00",
-                    title: "Sky Garden (Vistas 360°)",
-                    tag: "Reserva Fija",
-                    badgeColor: "bg-[#B22222] text-white",
-                    desc: "¡A las 12:00 en punto! El jardín público más alto de Londres, en la planta 35 del edificio Walkie-Talkie. Vistas espectaculares al Támesis, The Shard y Tower Bridge.",
-                    tip: "Llevad el QR de la entrada y un documento de identidad para pasar el control de seguridad.",
+                    id: "d2-1",
+                    time: "09:30",
+                    duration: "Bus Línea 24",
+                    title: "Desayuno cerca de Victoria & Bus Línea 24 a Sky Garden",
+                    tag: "Transporte",
+                    badgeColor: "bg-[#121417] text-white",
+                    desc: "Desayuno tranquilo y trayecto en la línea 24 del autobús rojo rumbo a la zona de la City para llegar con margen a vuestra reserva.",
+                    tip: "Pagad con contactless o móvil al subir y buscad asiento arriba delante para las mejores vistas.",
                     googleMaps: "https://www.google.com/maps/search/?api=1&query=Sky+Garden+London",
-                    citymapper: "https://citymapper.com/directions?endcoord=51.5112,-0.0835&endname=Sky%20Garden"
+                    citymapper: "https://citymapper.com/directions?endcoord=51.5113,-0.0836&endname=Sky%20Garden"
                 },
                 {
-                    time: "13:45",
-                    title: "Leadenhall Market",
-                    tag: "Photo Spot",
+                    id: "d2-2",
+                    time: "12:00",
+                    duration: "Reserva confirmada",
+                    title: "Sky Garden — Vistas 360° de Londres",
+                    tag: "Reserva 12:00",
+                    badgeColor: "bg-[#B22222] text-white",
+                    desc: "Subida al jardín mirador más alto de Londres para disfrutar de las vistas panorámicas del Támesis, Tower Bridge y todo el skyline.",
+                    tip: "Llevad DNI o pasaporte a juego con el nombre de la reserva para pasar el control de seguridad.",
+                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Sky+Garden+London",
+                    citymapper: "https://citymapper.com/directions?endcoord=51.5113,-0.0836&endname=Sky%20Garden"
+                },
+                {
+                    id: "d2-3",
+                    time: "14:00",
+                    duration: "Entrada gratuita",
+                    title: "British Museum",
+                    tag: "Cultura",
                     badgeColor: "bg-amber-600 text-white",
-                    desc: "A solo 5 minutos a pie del Sky Garden. Un mercado victoriano cubierto precioso, famoso por salir en las películas de Harry Potter (Callejón Diagon).",
-                    tip: "El contraste de sus arcos verdes, granates y dorados es increíble para fotos.",
-                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Leadenhall+Market+London",
-                    citymapper: "https://citymapper.com/directions?endcoord=51.5128,-0.0835&endname=Leadenhall%20Market"
-                },
-                {
-                    time: "14:30",
-                    title: "Museo Rollo",
-                    tag: "Parada Cultural",
-                    badgeColor: "bg-indigo-700 text-white",
-                    desc: "Visita programada al Museo Rollo a las 14:30 dentro del recorrido de la tarde por Londres.",
-                    tip: "Tenéis el tiempo justo tras pasar por Leadenhall Market antes de acercaros al Tower Bridge.",
-                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Museo+Rollo+London",
-                    citymapper: "https://citymapper.com/directions?endname=Museo%20Rollo%20London"
-                },
-                {
-                    time: "15:00",
-                    title: "Tower Bridge & St. Katharine Docks",
-                    tag: "Icónico",
-                    badgeColor: "bg-neutral-800 text-white",
-                    desc: "Cruzad el puente más famoso de Londres y pasead por St. Katharine Docks, un puerto escondido con barquitos y pubs con mucho encanto.",
-                    tip: "Desde Potters Fields Park tenéis la foto clásica completa del Tower Bridge.",
-                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Tower+Bridge+London",
-                    citymapper: "https://citymapper.com/directions?endcoord=51.5055,-0.0754&endname=Tower%20Bridge"
-                },
-                {
-                    time: "16:30",
-                    title: "Spitalfields Market & Brick Lane",
-                    tag: "Mercadillo Vintage",
-                    badgeColor: "bg-emerald-700 text-white",
-                    desc: "El barrio más alternativo y fotogénico del este de Londres. Ropa vintage, arte urbano, tiendas independientes y los famosos bagels de Brick Lane.",
-                    tip: "Ideal para comprar recuerdos únicos y diferentes.",
-                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Old+Spitalfields+Market+London",
-                    citymapper: "https://citymapper.com/directions?endcoord=51.5197,-0.0754&endname=Old%20Spitalfields%20Market"
-                },
-                {
-                    time: "18:30",
-                    title: "Atardecer en South Bank & London Eye",
-                    tag: "Despedida",
-                    badgeColor: "bg-[#0F172A] text-amber-300",
-                    desc: "Cerrad el viaje con un paseo mágico junto al río viendo el Big Ben y el Parlamento iluminados desde la otra orilla del Támesis.",
-                    tip: "Aprovechad para las últimas fotos nocturnas antes de volver hacia Victoria a por las maletas.",
-                    googleMaps: "https://www.google.com/maps/search/?api=1&query=South+Bank+London+Eye",
-                    citymapper: "https://citymapper.com/directions?endcoord=51.5033,-0.1195&endname=London%20Eye"
-                },
-                {
-                    time: "20:15",
-                    title: "Victoria Station → Tren al Hotel en Gatwick Airport",
-                    tag: "Noche Aeropuerto",
-                    badgeColor: "bg-neutral-800 text-white",
-                    desc: "Recoged el equipaje si lo dejasteis en consigna en el DoubleTree Victoria y coged el tren directo (Gatwick Express o Southern Railway, ~30-35 min) hasta Gatwick Airport para dormir cerca de la terminal.",
-                    tip: "Así descansáis tranquilos y el día 3 por la mañana salís prontito hacia el vuelo sin prisas ni madrugones de traslado.",
-                    googleMaps: "https://www.google.com/maps/dir/DoubleTree+by+Hilton+Hotel+London+Victoria/Gatwick+Airport",
-                    citymapper: "https://citymapper.com/directions?startcoord=51.4952,-0.1422&startname=DoubleTree%20Victoria&endcoord=51.1537,-0.1821&endname=Gatwick%20Airport"
+                    desc: "Recorrido por las salas principales del British Museum: Piedra Rosetta, esculturas del Partenón, momias egipcias y el espectacular patio acristalado.",
+                    tip: "La entrada general es gratuita; centraros en las galerías imprescindibles para disfrutar sin prisas.",
+                    googleMaps: "https://www.google.com/maps/search/?api=1&query=British+Museum+London",
+                    citymapper: "https://citymapper.com/directions?endcoord=51.5194,-0.1270&endname=British%20Museum"
                 }
             ]
         };
 
-        // Photo Spots & Markets Data
+        const busLinesData = {
+            "12": "<strong>Línea 12:</strong> Recorre Oxford Circus, Trafalgar Square, Whitehall y cruza justo delante del <strong>Big Ben</strong> hacia Westminster Bridge.",
+            "24": "<strong class='text-[#B22222]'>Línea 24 (Clave Día 2):</strong> Pasa por Victoria, Westminster y Trafalgar Square; perfecta para arrancar hacia <strong>Sky Garden</strong>. Subid arriba delante para vistas panorámicas.",
+            "88": "<strong>Línea 88:</strong> Conecta Regent Street, Piccadilly Circus, Trafalgar Square y Westminster junto al Parlamento.",
+            "159": "<strong>Línea 159:</strong> Una de las rutas más fotogénicas: baja por Regent Street y Piccadilly directa hacia el <strong>Big Ben</strong>.",
+            "453": "<strong>Línea 453:</strong> Enlaza Marylebone, Regent Street, Trafalgar Square y cruza el Támesis por Westminster Bridge."
+        };
+
         const spotsData = [
             {
-                name: "Notting Hill (Portobello Road)",
-                type: "mercado",
-                badge: "Mercadillo & Fotos",
-                desc: "Casitas de colores pastel, antigüedades, puestos callejeros y el aire más cinematográfico de Londres.",
-                img: "https://images.unsplash.com/photo-1543832923-44667a44c804?auto=format&fit=crop&w=800&q=80",
-                gmaps: "https://www.google.com/maps/search/?api=1&query=Portobello+Road+Market+London"
-            },
-            {
-                name: "Camden Town Market",
-                type: "mercado",
-                badge: "Mercadillo",
-                desc: "Fachadas locas en 3D, comida callejera de todo el mundo y ambiente alternativo junto al canal.",
-                img: "https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=800&q=80",
-                gmaps: "https://www.google.com/maps/search/?api=1&query=Camden+Market+London"
-            },
-            {
-                name: "Cabina Roja & Big Ben",
+                id: 0,
+                name: "Big Ben & Westminster",
                 type: "foto",
-                badge: "Photo Spot",
-                desc: "En Parliament Street, el encuadre perfecto con la cabina telefónica roja clásica y el Big Ben de fondo.",
-                img: "https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?auto=format&fit=crop&w=800&q=80",
-                gmaps: "https://www.google.com/maps/search/?api=1&query=Red+Telephone+Box+Parliament+Square+London"
+                badge: "Icono",
+                img: "https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=900&q=80",
+                desc: "El encuadre clásico desde Parliament Square, la cabina telefónica roja o Westminster Bridge.",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Big+Ben+London"
             },
             {
-                name: "Peggy Porschen (Belgravia)",
-                type: "foto",
-                badge: "Photo Spot",
-                desc: "La pastelería rosa más instagrameable de Londres, muy cerca de vuestro hotel en Victoria.",
-                img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80",
-                gmaps: "https://www.google.com/maps/search/?api=1&query=Peggy+Porschen+Belgravia+London"
-            },
-            {
-                name: "Neal's Yard",
-                type: "foto",
-                badge: "Photo Spot",
-                desc: "Callejón secreto de edificios coloridos en el corazón de Covent Garden.",
-                img: "https://images.unsplash.com/photo-1520986606214-8b456906c813?auto=format&fit=crop&w=800&q=80",
-                gmaps: "https://www.google.com/maps/search/?api=1&query=Neal's+Yard+London"
-            },
-            {
-                name: "Borough Market",
+                id: 1,
+                name: "Chinatown London",
                 type: "mercado",
-                badge: "Mercadillo",
-                desc: "El paraíso foodie bajo las vías del tren de London Bridge. Imprescindibles las fresas con chocolate y el sándwich de queso.",
-                img: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80",
-                gmaps: "https://www.google.com/maps/search/?api=1&query=Borough+Market+London"
+                badge: "Comida & Viral",
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/Paper_lanterns_in_Chinatown_(Unsplash).jpg?width=900",
+                desc: "Farolillos rojos, bollos al vapor en Bun House y gofres virales en Gerrard Street.",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Chinatown+London"
             },
             {
-                name: "St. Dunstan in the East",
+                id: 2,
+                name: "Sky Garden",
                 type: "secreto",
-                badge: "Ubicación Secreta",
-                desc: "Las ruinas de una iglesia bombardeada en la II Guerra Mundial convertidas en un jardín secreto lleno de hiedra entre rascacielos.",
-                img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80",
-                gmaps: "https://www.google.com/maps/search/?api=1&query=St+Dunstan+in+the+East+London"
+                badge: "Mirador 360°",
+                img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80",
+                desc: "Jardín interior en las alturas (planta 35) con vistas abiertas sobre el Támesis y Tower Bridge.",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Sky+Garden+London"
             },
             {
-                name: "God's Own Junkyard (Walthamstow)",
+                id: 3,
+                name: "Trafalgar Square",
+                type: "foto",
+                badge: "Desfile 01 Ene",
+                img: "https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=900&q=80",
+                desc: "Escenario estrella del Desfile de Año Nuevo con la National Gallery como telón de fondo.",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Trafalgar+Square+London"
+            },
+            {
+                id: 4,
+                name: "Piccadilly Circus",
+                type: "foto",
+                badge: "Luces & Tiendas",
+                img: "https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?auto=format&fit=crop&w=900&q=80",
+                desc: "Las míticas pantallas luminosas a dos pasos de M&M's World y la LEGO Store de Leicester Square.",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Piccadilly+Circus+London"
+            },
+            {
+                id: 5,
+                name: "British Museum",
                 type: "secreto",
-                badge: "Ubicación Secreta",
-                desc: "Un almacén escondido repleto de luces de neón vintage de películas y escaparates. ¡Un escenario de fotos brutal y único!",
-                img: "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=800&q=80",
-                gmaps: "https://www.google.com/maps/search/?api=1&query=God's+Own+Junkyard+London"
+                badge: "Cultura",
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/British_Museum_Great_Court,_London,_UK_-_Diliff.jpg?width=900",
+                desc: "El icónico techo acristalado del Great Court, la Piedra Rosetta y tesoros milenarios gratis.",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=British+Museum+London"
             }
         ];
 
-        // British Pop-Culture Quotes Generator
-        const britishQuotes = [
-            { text: "¿Habéis visto mi estación? El andén 9 y ¾ os espera en King's Cross.", author: "Harry Potter" },
-            { text: "Agitado, no mezclado... pero en Londres mejor un chocolate caliente.", author: "James Bond" },
-            { text: "Elemental, mi querido Dani: esta foto en el Big Ben va a ser épica.", author: "Sherlock Holmes" },
-            { text: "Prácticamente perfecto en todos los sentidos, como este viaje.", author: "Mary Poppins" },
-            { text: "A veces las cosas más pequeñas ocupan el mayor espacio en tu corazón.", author: "Winnie the Pooh" }
+        const englishQuotes = [
+            {
+                en: "When a man is tired of London, he is tired of life.",
+                es: "«Cuando alguien está cansado de Londres, está cansado de la vida.»",
+                author: "Samuel Johnson",
+                work: "Londres, 1777"
+            },
+            {
+                en: "I love walking in London. Really, it's better than walking in the country.",
+                es: "«Me encanta pasear por Londres. En verdad, es mejor que pasear por el campo.»",
+                author: "Virginia Woolf",
+                work: "Mrs Dalloway, 1925"
+            },
+            {
+                en: "We are all in the gutter, but some of us are looking at the stars.",
+                es: "«Todos estamos en el arroyo, pero algunos miramos a las estrellas.»",
+                author: "Oscar Wilde",
+                work: "Lady Windermere's Fan, 1892"
+            },
+            {
+                en: "What's past is prologue.",
+                es: "«Lo pasado es solo el prólogo.»",
+                author: "William Shakespeare",
+                work: "The Tempest, 1611"
+            },
+            {
+                en: "The world is full of obvious things which nobody by any chance ever observes.",
+                es: "«El mundo está lleno de cosas obvias que nadie por casualidad observa jamás.»",
+                author: "Arthur Conan Doyle",
+                work: "Sherlock Holmes, 1902"
+            },
+            {
+                en: "One half of the world cannot understand the pleasures of the other.",
+                es: "«La mitad del mundo no puede comprender los placeres de la otra mitad.»",
+                author: "Jane Austen",
+                work: "Emma, 1815"
+            }
         ];
-        let currentQuoteIdx = 0;
-        function nextQuote() {
-            currentQuoteIdx = (currentQuoteIdx + 1) % britishQuotes.length;
-            const q = britishQuotes[currentQuoteIdx];
-            document.getElementById('english-quote-text').textContent = `"${q.text}"`;
-            document.getElementById('english-quote-author').textContent = `— ${q.author}`;
+
+        /* ----------------------------------------------------------------------
+           2. ESTADO CON PERSISTENCIA SEGURA EN LOCALSTORAGE
+           ---------------------------------------------------------------------- */
+        let currentDay = "day1";
+        let currentSpotFilter = "all";
+        let activeLightboxSpotId = null;
+        let currentQuoteIndex = 0;
+        let toastTimeout = null;
+
+        function loadSavedSet(key) {
+            try {
+                const raw = localStorage.getItem(key);
+                return new Set(raw ? JSON.parse(raw) : []);
+            } catch {
+                return new Set();
+            }
         }
 
-        // Render Timeline
-        function switchDay(dayKey) {
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById(`btn-${dayKey}`).classList.add('active');
-
-            const container = document.getElementById('timeline-container');
-            const items = itineraryData[dayKey];
-
-            container.innerHTML = items.map((item, index) => `
-                <article class="animate-stagger bg-[#FAF8F5] rounded-2xl border border-black/10 p-5 sm:p-7 shadow-sm card-hover flex flex-col md:flex-row gap-5 md:items-start" style="animation-delay: ${index * 65}ms">
-                    <!-- Time & Number -->
-                    <div class="flex md:flex-col items-center md:items-start justify-between md:w-28 shrink-0 gap-2">
-                        <span class="font-poster text-2xl sm:text-3xl text-[#B22222]">${item.time}</span>
-                        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${item.badgeColor}">${item.tag}</span>
-                    </div>
-
-                    <!-- Content -->
-                    <div class="flex-1">
-                        <h3 class="text-lg sm:text-xl font-bold text-[#1A1A1A]">${item.title}</h3>
-                        <p class="text-sm sm:text-base text-neutral-600 mt-1.5 leading-relaxed">${item.desc}</p>
-                        <div class="mt-3 inline-flex items-start gap-2 bg-amber-50 border border-amber-200/70 rounded-xl px-3.5 py-2 text-xs text-amber-900">
-                            <i data-lucide="lightbulb" class="w-4 h-4 stroke-[1.5] shrink-0 text-amber-600 mt-0.5"></i>
-                            <span><strong>Tip:</strong> ${item.tip}</span>
-                        </div>
-                    </div>
-
-                    <!-- Map Action Buttons -->
-                    <div class="flex flex-row md:flex-col gap-2 shrink-0 w-full md:w-40">
-                        <a href="${item.googleMaps}" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#1A1A1A] text-white text-xs font-semibold hover:bg-[#B22222] transition-colors">
-                            <i data-lucide="map-pin" class="w-3.5 h-3.5 stroke-[1.5]"></i> Google Maps
-                        </a>
-                        <a href="${item.citymapper}" target="_blank" rel="noopener noreferrer"
-                           class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#27AE60] text-white text-xs font-semibold hover:bg-[#219150] transition-colors">
-                            <i data-lucide="navigation" class="w-3.5 h-3.5 stroke-[1.5]"></i> Citymapper
-                        </a>
-                    </div>
-                </article>
-            `).join('');
-
-            lucide.createIcons();
+        function saveSet(key, setObj) {
+            try {
+                localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
+            } catch {
+                // Ignorar si el navegador bloquea storage en modo privado
+            }
         }
 
-        // Render Photo Spots
-        function renderSpots(filter = 'all') {
-            const grid = document.getElementById('spots-grid');
-            const filtered = filter === 'all' ? spotsData : spotsData.filter(spot => spot.type === filter);
-
-            grid.innerHTML = filtered.map((spot, index) => `
-                <div class="shrink-0 w-[85%] sm:w-[46%] lg:w-[31.5%] snap-start animate-stagger bg-[#FAF8F5] rounded-2xl overflow-hidden border border-black/10 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col hover:-translate-y-1.5" style="animation-delay: ${index * 60}ms">
-                    <div class="relative h-52 overflow-hidden cursor-zoom-in" onclick="openLightbox('${spot.img}', '${spot.name.replace(/'/g, "\\'")}', '${spot.desc.replace(/'/g, "\\'")}', '${spot.gmaps}')">
-                        <img src="${spot.img}" alt="${spot.name}" 
-                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
-                             onerror="this.src='https://placehold.co/600x400/B22222/FFFFFF?text=LONDON'">
-                        <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-widest bg-[#1A1A1A]/85 backdrop-blur-sm text-white px-3 py-1 rounded-full">
-                            ${spot.badge}
-                        </span>
-                        <span class="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#1A1A1A] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
-                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
-                        </span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-bold text-lg text-[#1A1A1A]">${spot.name}</h3>
-                            <p class="text-sm text-neutral-600 mt-1.5 leading-relaxed">${spot.desc}</p>
-                        </div>
-                        <a href="${spot.gmaps}" target="_blank" rel="noopener noreferrer"
-                           class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#B22222] hover:underline">
-                            Abrir en Google Maps <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                        </a>
-                    </div>
-                </div>
-            `).join('');
-
-            grid.scrollLeft = 0;
-            lucide.createIcons();
+        const completedStops = loadSavedSet("london_hd_completed_stops");
+        let hatMissionDone = false;
+        try {
+            hatMissionDone = localStorage.getItem("london_hd_hat_mission") === "true";
+        } catch {
+            hatMissionDone = false;
         }
 
-        // Carousel Arrow Scroll
-        function scrollSpots(direction) {
-            const grid = document.getElementById('spots-grid');
-            const scrollAmount = Math.max(grid.clientWidth * 0.8, 300);
-            grid.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        /* ----------------------------------------------------------------------
+           3. UTILIDADES UI (ICONOS, TOAST, COPIAR AL PORTAPAPELES, RELOJ)
+           ---------------------------------------------------------------------- */
+        function refreshIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === "function") {
+                    window.lucide.createIcons();
+                }
+            } catch (err) {
+                console.warn("Error al inicializar iconos Lucide:", err);
+            }
         }
 
-        // Lightbox Zoom Controls
-        function openLightbox(src, title, desc, gmaps) {
-            const lb = document.getElementById('lightbox');
-            document.getElementById('lightbox-img').src = src;
-            document.getElementById('lightbox-title').textContent = title;
-            document.getElementById('lightbox-desc').textContent = desc;
-            document.getElementById('lightbox-link').href = gmaps;
-            lb.classList.remove('hidden');
-            lb.classList.add('flex');
-            requestAnimationFrame(() => {
-                lb.classList.remove('opacity-0');
-                lb.classList.add('active');
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const msgEl = document.getElementById("toast-message");
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+            toast.classList.remove("opacity-0", "translate-y-4");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "translate-y-4");
+            }, 2600);
+        }
+
+        /**
+         * Copia texto al portapapeles de forma compatible con iframes usando execCommand('copy').
+         */
+        function copyText(text, successMsg) {
+            try {
+                const tempInput = document.createElement("textarea");
+                tempInput.value = text;
+                tempInput.setAttribute("readonly", "");
+                tempInput.style.position = "fixed";
+                tempInput.style.opacity = "0";
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                tempInput.setSelectionRange(0, 99999);
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                showToast(successMsg || "Copiado al portapapeles");
+            } catch (err) {
+                showToast("No se pudo copiar automáticamente");
+            }
+        }
+
+        function updateLondonClock() {
+            const clockEl = document.getElementById("london-clock-nav");
+            if (!clockEl) return;
+            try {
+                const nowLondon = new Intl.DateTimeFormat("es-ES", {
+                    timeZone: "Europe/London",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: false
+                }).format(new Date());
+                clockEl.textContent = nowLondon;
+            } catch {
+                clockEl.textContent = "GMT";
+            }
+        }
+
+        /* ----------------------------------------------------------------------
+           4. MENÚ MÓVIL, CONVERSOR £ → € Y BUS INTERACTIVO
+           ---------------------------------------------------------------------- */
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            const btn = document.getElementById("mobile-menu-btn");
+            if (!menu || !btn) return;
+            const isHidden = menu.classList.toggle("hidden");
+            btn.setAttribute("aria-expanded", String(!isHidden));
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            const btn = document.getElementById("mobile-menu-btn");
+            if (!menu || !btn) return;
+            menu.classList.add("hidden");
+            btn.setAttribute("aria-expanded", "false");
+        }
+
+        function updateCurrency() {
+            const input = document.getElementById("gbp-input");
+            const output = document.getElementById("eur-output");
+            if (!input || !output) return;
+            const val = parseFloat(input.value);
+            const rate = 1.20;
+            if (isNaN(val) || val < 0) {
+                output.textContent = "0.00";
+                return;
+            }
+            output.textContent = (val * rate).toFixed(2);
+        }
+
+        function setGbpPreset(amount) {
+            const input = document.getElementById("gbp-input");
+            if (!input) return;
+            input.value = amount;
+            updateCurrency();
+        }
+
+        function selectBusLine(line) {
+            const infoBox = document.getElementById("bus-line-info");
+            if (!infoBox || !busLinesData[line]) return;
+
+            document.querySelectorAll(".bus-pill").forEach(btn => {
+                const isSelected = btn.dataset.bus === line;
+                btn.classList.toggle("bg-[#B22222]", isSelected);
+                btn.classList.toggle("border-[#B22222]", isSelected);
+                btn.classList.toggle("text-white", isSelected);
+                btn.classList.toggle("shadow-md", isSelected);
+                btn.classList.toggle("bg-white", !isSelected);
+                btn.classList.toggle("border-black/15", !isSelected);
+                btn.classList.toggle("text-[#121417]", !isSelected);
             });
-            document.body.style.overflow = 'hidden';
+
+            infoBox.innerHTML = busLinesData[line];
+        }
+
+        /* ----------------------------------------------------------------------
+           5. ITINERARIO INTERACTIVO CON CHECKBOXES Y BARRA DE PROGRESO
+           ---------------------------------------------------------------------- */
+        function updateDayProgress() {
+            const items = itineraryData[currentDay] || [];
+            const doneCount = items.filter(item => completedStops.has(item.id)).length;
+            const total = items.length;
+            const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+            const label = document.getElementById("day-progress-label");
+            const bar = document.getElementById("day-progress-bar");
+            if (label) {
+                label.textContent = doneCount === total && total > 0
+                    ? `¡Día completado! (${doneCount}/${total})`
+                    : `${doneCount} de ${total} paradas completadas`;
+            }
+            if (bar) {
+                bar.style.width = `${pct}%`;
+            }
+        }
+
+        function toggleStopCompleted(stopId) {
+            if (completedStops.has(stopId)) {
+                completedStops.delete(stopId);
+            } else {
+                completedStops.add(stopId);
+                showToast("¡Parada marcada como hecha!");
+            }
+            saveSet("london_hd_completed_stops", completedStops);
+            switchDay(currentDay, true);
+        }
+
+        function switchDay(dayKey, skipAnimation = false) {
+            try {
+                currentDay = dayKey;
+                const items = itineraryData[dayKey];
+                const container = document.getElementById("timeline-container");
+                if (!items || !container) return;
+
+                document.querySelectorAll(".tab-btn").forEach(btn => {
+                    btn.classList.remove("active");
+                    btn.setAttribute("aria-selected", "false");
+                });
+                const activeBtn = document.getElementById(`btn-${dayKey}`);
+                if (activeBtn) {
+                    activeBtn.classList.add("active");
+                    activeBtn.setAttribute("aria-selected", "true");
+                }
+
+                container.innerHTML = items.map((item, index) => {
+                    const isDone = completedStops.has(item.id);
+                    return `
+                        <div class="relative ${skipAnimation ? "" : "animate-stagger"}" style="${skipAnimation ? "" : `animation-delay: ${index * 60}ms`}">
+                            <!-- Botón estación en la línea de metro -->
+                            <button type="button"
+                                    onclick="toggleStopCompleted('${item.id}')"
+                                    aria-label="${isDone ? "Desmarcar" : "Marcar"} ${item.title} como completada"
+                                    title="${isDone ? "Completada (toca para desmarcar)" : "Marcar parada como completada"}"
+                                    class="absolute -left-12 sm:-left-14 top-6 w-10 h-10 rounded-full border-[3px] flex items-center justify-center transition-all cursor-pointer z-10 ${
+                                        isDone
+                                            ? "bg-emerald-600 border-emerald-600 text-white shadow-md"
+                                            : "bg-[#FAF8F4] border-[#B22222] text-[#B22222] hover:bg-[#B22222] hover:text-white"
+                                    }">
+                                ${isDone
+                                    ? '<i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>'
+                                    : `<span class="font-mono-data text-xs font-bold">${index + 1}</span>`
+                                }
+                            </button>
+
+                            <article class="editorial-card rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row gap-5 lg:items-start ${isDone ? "stop-completed" : ""}">
+                                <!-- Columna Hora & Etiqueta -->
+                                <div class="flex lg:flex-col items-center lg:items-start justify-between lg:w-32 shrink-0 gap-2">
+                                    <div>
+                                        <span class="font-poster text-2xl sm:text-3xl text-[#B22222] block">${item.time}</span>
+                                        <span class="font-mono-data text-[10px] uppercase tracking-wider text-neutral-500">${item.duration}</span>
+                                    </div>
+                                    <span class="font-mono-data text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${item.badgeColor}">${item.tag}</span>
+                                </div>
+
+                                <!-- Contenido principal -->
+                                <div class="flex-1">
+                                    <h3 class="stop-title text-lg sm:text-xl font-bold text-[#121417] leading-snug">${item.title}</h3>
+                                    <p class="text-sm sm:text-base text-neutral-600 mt-1.5 leading-relaxed">${item.desc}</p>
+                                    <div class="mt-3.5 inline-flex items-start gap-2 bg-amber-50/90 border border-amber-200/80 rounded-2xl px-3.5 py-2.5 text-xs text-amber-950 leading-relaxed">
+                                        <i data-lucide="lightbulb" class="w-4 h-4 shrink-0 text-amber-600 mt-0.5"></i>
+                                        <span><strong>Tip:</strong> ${item.tip}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Botones de navegación -->
+                                <div class="flex flex-row lg:flex-col gap-2 shrink-0 w-full lg:w-40">
+                                    <a href="${item.googleMaps}" target="_blank" rel="noopener noreferrer"
+                                       class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#121417] text-white text-xs font-semibold hover:bg-[#B22222] transition-colors">
+                                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google Maps
+                                    </a>
+                                    <a href="${item.citymapper}" target="_blank" rel="noopener noreferrer"
+                                       class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#27AE60] text-white text-xs font-semibold hover:bg-[#219150] transition-colors">
+                                        <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Citymapper
+                                    </a>
+                                </div>
+                            </article>
+                        </div>
+                    `;
+                }).join("");
+
+                updateDayProgress();
+                refreshIcons();
+            } catch (err) {
+                console.error("Error renderizando itinerario:", err);
+            }
+        }
+
+        /* ----------------------------------------------------------------------
+           6. MISIÓN FOTO GORROS LONDINENSES (ANA Y VÍCTOR)
+           ---------------------------------------------------------------------- */
+        function renderHatMission() {
+            const btn = document.getElementById("hat-mission-btn");
+            const txt = document.getElementById("hat-mission-text");
+            if (!btn || !txt) return;
+
+            if (hatMissionDone) {
+                btn.classList.remove("bg-[#121417]", "hover:bg-[#B22222]");
+                btn.classList.add("bg-emerald-600", "hover:bg-emerald-700");
+                txt.textContent = "¡Misión cumplida! 📸";
+            } else {
+                btn.classList.remove("bg-emerald-600", "hover:bg-emerald-700");
+                btn.classList.add("bg-[#121417]", "hover:bg-[#B22222]");
+                txt.textContent = "¡Foto hecha!";
+            }
+        }
+
+        function toggleHatMission() {
+            hatMissionDone = !hatMissionDone;
+            try {
+                localStorage.setItem("london_hd_hat_mission", String(hatMissionDone));
+            } catch {
+                // Ignorar error de almacenamiento
+            }
+            renderHatMission();
+            if (hatMissionDone) {
+                showToast("¡Foto con gorros lista para Ana y Víctor! 📸");
+            }
+        }
+
+        /* ----------------------------------------------------------------------
+           7. GALERÍA PHOTO SPOTS + LIGHTBOX CON NAVEGACIÓN
+           ---------------------------------------------------------------------- */
+        function renderSpots(filter = "all") {
+            try {
+                currentSpotFilter = filter;
+                const grid = document.getElementById("spots-grid");
+                if (!grid) return;
+
+                document.querySelectorAll(".spot-filter-btn").forEach(btn => {
+                    btn.classList.toggle("active", btn.dataset.filter === filter);
+                });
+
+                const filtered = filter === "all"
+                    ? spotsData
+                    : spotsData.filter(spot => spot.type === filter);
+
+                grid.innerHTML = filtered.map((spot, index) => `
+                    <article class="shrink-0 w-[85%] sm:w-[46%] lg:w-[31.8%] snap-start animate-stagger editorial-card rounded-3xl overflow-hidden group flex flex-col" style="animation-delay: ${index * 55}ms">
+                        <div class="relative h-56 overflow-hidden cursor-zoom-in" onclick="openLightboxById(${spot.id})">
+                            <img src="${spot.img}" alt="${spot.name}"
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/B22222/FFFFFF?text=LONDON'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                            <span class="absolute top-3.5 left-3.5 font-mono-data text-[10px] font-bold uppercase tracking-widest bg-[#121417]/85 backdrop-blur-md text-white px-3 py-1 rounded-full">
+                                ${spot.badge}
+                            </span>
+                            <span class="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-full bg-white/95 text-[#121417] flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-lg">
+                                <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg text-[#121417]">${spot.name}</h3>
+                                <p class="text-sm text-neutral-600 mt-1.5 leading-relaxed">${spot.desc}</p>
+                            </div>
+                            <a href="${spot.gmaps}" target="_blank" rel="noopener noreferrer"
+                               class="mt-4 pt-3 border-t border-black/10 inline-flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#B22222] hover:text-[#8F1A1A]">
+                                <span>Abrir en Google Maps</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </article>
+                `).join("");
+
+                grid.scrollLeft = 0;
+                refreshIcons();
+            } catch (err) {
+                console.error("Error renderizando Photo Spots:", err);
+            }
+        }
+
+        function scrollSpots(direction) {
+            const grid = document.getElementById("spots-grid");
+            if (!grid) return;
+            const scrollAmount = Math.max(grid.clientWidth * 0.82, 300);
+            grid.scrollBy({ left: direction * scrollAmount, behavior: "smooth" });
+        }
+
+        function openLightboxById(spotId) {
+            const spot = spotsData.find(s => s.id === spotId);
+            if (!spot) return;
+
+            activeLightboxSpotId = spotId;
+            const lb = document.getElementById("lightbox");
+            const img = document.getElementById("lightbox-img");
+            const badge = document.getElementById("lightbox-badge");
+            const title = document.getElementById("lightbox-title");
+            const desc = document.getElementById("lightbox-desc");
+            const link = document.getElementById("lightbox-link");
+
+            if (!lb || !img || !title || !desc || !link) return;
+
+            img.src = spot.img;
+            img.alt = spot.name;
+            if (badge) badge.textContent = spot.badge;
+            title.textContent = spot.name;
+            desc.textContent = spot.desc;
+            link.href = spot.gmaps;
+
+            lb.classList.remove("hidden");
+            lb.classList.add("flex");
+            requestAnimationFrame(() => {
+                lb.classList.remove("opacity-0");
+                lb.classList.add("active");
+            });
+            document.body.style.overflow = "hidden";
+        }
+
+        function navigateLightbox(step) {
+            if (activeLightboxSpotId === null) return;
+            const idx = spotsData.findIndex(s => s.id === activeLightboxSpotId);
+            if (idx === -1) return;
+            const nextIdx = (idx + step + spotsData.length) % spotsData.length;
+            openLightboxById(spotsData[nextIdx].id);
         }
 
         function closeLightbox() {
-            const lb = document.getElementById('lightbox');
-            lb.classList.add('opacity-0');
-            lb.classList.remove('active');
+            const lb = document.getElementById("lightbox");
+            if (!lb || lb.classList.contains("hidden")) return;
+
+            activeLightboxSpotId = null;
+            lb.classList.add("opacity-0");
+            lb.classList.remove("active");
             setTimeout(() => {
-                lb.classList.add('hidden');
-                lb.classList.remove('flex');
-                document.body.style.overflow = '';
-            }, 280);
+                lb.classList.add("hidden");
+                lb.classList.remove("flex");
+                document.body.style.overflow = "";
+            }, 260);
         }
 
-        // Initialize on load
-        window.addEventListener('DOMContentLoaded', () => {
-            switchDay('day1');
-            renderSpots();
-            lucide.createIcons();
+        /* ----------------------------------------------------------------------
+           8. FRASES CÉLEBRES INGLESAS
+           ---------------------------------------------------------------------- */
+        function renderEnglishQuote(index, animate = false) {
+            const quote = englishQuotes[index];
+            if (!quote) return;
 
-            // Minimalist scroll reveal observer
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
+            currentQuoteIndex = index;
+
+            const stage = document.getElementById("quote-stage");
+            const enEl = document.getElementById("quote-en");
+            const esEl = document.getElementById("quote-es");
+            const authorEl = document.getElementById("quote-author");
+            const workEl = document.getElementById("quote-work");
+            const counterEl = document.getElementById("quote-counter");
+            const dotsEl = document.getElementById("quote-dots");
+
+            const applyContent = () => {
+                if (enEl) enEl.textContent = quote.en;
+                if (esEl) esEl.textContent = quote.es;
+                if (authorEl) authorEl.textContent = quote.author;
+                if (workEl) workEl.textContent = `• ${quote.work}`;
+                if (counterEl) {
+                    const num = String(index + 1).padStart(2, "0");
+                    const total = String(englishQuotes.length).padStart(2, "0");
+                    counterEl.textContent = `${num} / ${total}`;
+                }
+                if (dotsEl) {
+                    dotsEl.innerHTML = englishQuotes.map((_, i) => `
+                        <button type="button"
+                                role="tab"
+                                aria-selected="${i === index}"
+                                aria-label="Ver frase ${i + 1}"
+                                onclick="goToQuote(${i})"
+                                class="h-2 rounded-full transition-all cursor-pointer ${
+                                    i === index ? "w-8 bg-[#B22222]" : "w-2 bg-white/25 hover:bg-white/50"
+                                }">
+                        </button>
+                    `).join("");
+                }
+                if (stage && animate) {
+                    stage.classList.remove("opacity-0");
+                }
+            };
+
+            if (stage && animate) {
+                stage.classList.add("opacity-0");
+                setTimeout(applyContent, 180);
+            } else {
+                applyContent();
+            }
+        }
+
+        function changeQuote(step) {
+            const nextIndex = (currentQuoteIndex + step + englishQuotes.length) % englishQuotes.length;
+            renderEnglishQuote(nextIndex, true);
+        }
+
+        function goToQuote(index) {
+            if (index === currentQuoteIndex) return;
+            renderEnglishQuote(index, true);
+        }
+
+        /* ----------------------------------------------------------------------
+           8.5 FONDO VIVO: ONDAS Y RUTA DEL BUS DE LONDRES REACTIVAS AL SCROLL
+           ---------------------------------------------------------------------- */
+        function initLivingLondonRoutes() {
+            try {
+                const svg = document.getElementById("london-routes-svg");
+                const waveNavy = document.getElementById("wave-navy");
+                const waveBrass = document.getElementById("wave-brass");
+                const waveBusBase = document.getElementById("wave-bus-base");
+                const waveBusActive = document.getElementById("wave-bus-active");
+                const stopsGroup = document.getElementById("route-stops-group");
+                const busEl = document.getElementById("scroll-bus");
+
+                if (!svg || !waveNavy || !waveBrass || !waveBusBase || !waveBusActive || !stopsGroup || !busEl) {
+                    return;
+                }
+
+                const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+                // Paradas icónicas que se iluminan al pasar el autobús 24
+                const routeStops = [
+                    { t: 0.14, label: "GTW" },
+                    { t: 0.34, label: "VIC" },
+                    { t: 0.56, label: "BIG BEN" },
+                    { t: 0.76, label: "SKY" },
+                    { t: 0.90, label: "LDN" }
+                ];
+
+                // Crear nodos SVG de parada una sola vez
+                const stopNodes = routeStops.map(stop => {
+                    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+                    // Anillo exterior estilo Roundel TfL
+                    const ring = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    ring.setAttribute("r", "6");
+                    ring.setAttribute("fill", "#FAF8F4");
+                    ring.setAttribute("stroke", "#B22222");
+                    ring.setAttribute("stroke-opacity", "0.45");
+                    ring.setAttribute("stroke-width", "2.4");
+                    ring.classList.add("route-stop-dot");
+
+                    // Etiqueta discreta de estación
+                    const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                    txt.textContent = stop.label;
+                    txt.setAttribute("y", "18");
+                    txt.setAttribute("text-anchor", "middle");
+                    txt.setAttribute("fill", "#121417");
+                    txt.setAttribute("fill-opacity", "0.35");
+                    txt.setAttribute("font-family", "JetBrains Mono, monospace");
+                    txt.setAttribute("font-size", "8.5");
+                    txt.setAttribute("font-weight", "700");
+                    txt.setAttribute("letter-spacing", "1.2");
+
+                    g.appendChild(ring);
+                    g.appendChild(txt);
+                    stopsGroup.appendChild(g);
+
+                    return { t: stop.t, g, ring, txt };
+                });
+
+                let vw = window.innerWidth;
+                let vh = window.innerHeight;
+                let targetProgress = 0;
+                let smoothProgress = 0;
+                let lastScrollY = window.scrollY;
+                let scrollVelocity = 0;
+                let animTime = 0;
+
+                function syncViewport() {
+                    vw = window.innerWidth;
+                    vh = window.innerHeight;
+                    svg.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
+                }
+
+                // Genera una curva sinusoidal suave usando curvas cuadráticas encadenadas
+                function buildWavePath({ baseY, amp, freq, phase, slope }) {
+                    const steps = 28;
+                    const startX = -40;
+                    const endX = vw + 40;
+                    const points = [];
+
+                    for (let i = 0; i <= steps; i++) {
+                        const u = i / steps;
+                        const x = startX + (endX - startX) * u;
+                        const y = baseY
+                            + (u - 0.5) * slope
+                            + Math.sin(u * Math.PI * freq + phase) * amp
+                            + Math.cos(u * Math.PI * (freq * 0.55) - phase * 0.6) * (amp * 0.32);
+                        points.push({ x, y });
+                    }
+
+                    let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+                    for (let i = 1; i < points.length - 1; i++) {
+                        const midX = (points[i].x + points[i + 1].x) / 2;
+                        const midY = (points[i].y + points[i + 1].y) / 2;
+                        d += ` Q ${points[i].x.toFixed(1)} ${points[i].y.toFixed(1)} ${midX.toFixed(1)} ${midY.toFixed(1)}`;
+                    }
+                    const last = points[points.length - 1];
+                    d += ` L ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+                    return d;
+                }
+
+                function updateTargetProgress() {
+                    const currentY = window.scrollY;
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    targetProgress = docHeight > 0 ? Math.max(0, Math.min(1, currentY / docHeight)) : 0;
+
+                    const delta = Math.abs(currentY - lastScrollY);
+                    scrollVelocity = Math.min(35, scrollVelocity + delta * 0.14);
+                    lastScrollY = currentY;
+                }
+
+                function renderFrame() {
+                    // Interpolación suave para inercia sedosa al hacer scroll
+                    smoothProgress += (targetProgress - smoothProgress) * 0.085;
+                    scrollVelocity *= 0.9;
+                    if (!reducedMotion) {
+                        animTime += 0.011;
+                    }
+
+                    const isMobile = vw < 640;
+                    const kineticBoost = reducedMotion ? 0 : Math.min(26, scrollVelocity * 1.15);
+                    const scrollPhase = smoothProgress * Math.PI * 3.2;
+
+                    // Onda 1: Azul Támesis (suave, en la parte superior/media con parallax)
+                    waveNavy.setAttribute("d", buildWavePath({
+                        baseY: vh * (0.28 + smoothProgress * 0.12),
+                        amp: (isMobile ? 22 : 38) + kineticBoost * 0.45,
+                        freq: isMobile ? 1.8 : 2.3,
+                        phase: animTime * 0.9 - scrollPhase * 0.85,
+                        slope: vh * -0.14
+                    }));
+
+                    // Onda 2: Dorada Royal Brass (contra-onda elegante en zona media/baja)
+                    waveBrass.setAttribute("d", buildWavePath({
+                        baseY: vh * (0.76 - smoothProgress * 0.14),
+                        amp: (isMobile ? 20 : 34) + kineticBoost * 0.55,
+                        freq: isMobile ? 2.1 : 2.8,
+                        phase: -animTime * 1.1 + scrollPhase * 1.1,
+                        slope: vh * 0.12
+                    }));
+
+                    // Onda 3: Ruta Principal Bus 24 (recorre el lienzo y responde al scroll)
+                    const busPathD = buildWavePath({
+                        baseY: vh * (0.58 - smoothProgress * 0.08),
+                        amp: (isMobile ? 28 : 52) + kineticBoost * 0.7,
+                        freq: isMobile ? 1.65 : 2.2,
+                        phase: animTime * 0.65 + scrollPhase * 0.72,
+                        slope: vh * -0.18
+                    });
+
+                    waveBusBase.setAttribute("d", busPathD);
+                    waveBusActive.setAttribute("d", busPathD);
+
+                    // Calcular longitud real para iluminar la ruta y mover el autobús
+                    const totalLen = waveBusActive.getTotalLength();
+                    if (totalLen > 0) {
+                        // Margen visual para que el bus entre y salga con elegancia
+                        const clampedPos = 0.04 + smoothProgress * 0.92;
+                        const activeLen = totalLen * clampedPos;
+
+                        waveBusActive.style.strokeDasharray = `${totalLen}`;
+                        waveBusActive.style.strokeDashoffset = `${Math.max(0, totalLen - activeLen)}`;
+
+                        // Posicionar y orientar el autobús sobre la tangente de la curva
+                        const pt = waveBusActive.getPointAtLength(activeLen);
+                        const ptAhead = waveBusActive.getPointAtLength(Math.min(totalLen, activeLen + 4));
+                        const angleDeg = Math.atan2(ptAhead.y - pt.y, ptAhead.x - pt.x) * (180 / Math.PI);
+
+                        const busScale = isMobile ? 0.85 : 1.05;
+                        busEl.setAttribute(
+                            "transform",
+                            `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angleDeg.toFixed(1)}) scale(${busScale})`
+                        );
+
+                        // Actualizar posición y estado encendido de cada parada
+                        stopNodes.forEach(node => {
+                            const sPt = waveBusActive.getPointAtLength(totalLen * node.t);
+                            node.g.setAttribute("transform", `translate(${sPt.x.toFixed(1)}, ${sPt.y.toFixed(1)})`);
+                            const isPassed = clampedPos >= node.t;
+                            node.ring.classList.toggle("passed", isPassed);
+                            node.txt.setAttribute("fill", isPassed ? "#B22222" : "#121417");
+                            node.txt.setAttribute("fill-opacity", isPassed ? "0.8" : "0.3");
+                        });
+                    }
+
+                    if (!reducedMotion) {
+                        requestAnimationFrame(renderFrame);
+                    }
+                }
+
+                syncViewport();
+                updateTargetProgress();
+                smoothProgress = targetProgress;
+
+                window.addEventListener("scroll", () => {
+                    updateTargetProgress();
+                    if (reducedMotion) renderFrame();
+                }, { passive: true });
+
+                window.addEventListener("resize", () => {
+                    syncViewport();
+                    if (reducedMotion) renderFrame();
+                }, { passive: true });
+
+                renderFrame();
+            } catch (err) {
+                console.warn("No se pudo iniciar el fondo interactivo de rutas:", err);
+            }
+        }
+
+        /* ----------------------------------------------------------------------
+           9. INICIALIZACIÓN GLOBAL
+           ---------------------------------------------------------------------- */
+        window.addEventListener("DOMContentLoaded", () => {
+            updateLondonClock();
+            setInterval(updateLondonClock, 15000);
+
+            updateCurrency();
+            switchDay("day1");
+            renderHatMission();
+            renderSpots("all");
+            renderEnglishQuote(0);
+            initLivingLondonRoutes();
+            refreshIcons();
+
+            // Atajos de teclado para el Lightbox
+            document.addEventListener("keydown", (event) => {
+                if (activeLightboxSpotId === null) return;
+                if (event.key === "Escape") closeLightbox();
+                if (event.key === "ArrowRight") navigateLightbox(1);
+                if (event.key === "ArrowLeft") navigateLightbox(-1);
+            });
+
+            // Revelado progresivo seguro en móvil y escritorio
+            const revealEls = document.querySelectorAll(".reveal");
+            const revealVisibleInViewport = () => {
+                const viewH = window.innerHeight || document.documentElement.clientHeight;
+                revealEls.forEach(el => {
+                    if (el.classList.contains("is-visible")) return;
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top <= viewH + 80) {
+                        el.classList.add("is-visible");
                     }
                 });
-            }, { threshold: 0.12 });
+            };
 
-            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+            if ("IntersectionObserver" in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-visible");
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0, rootMargin: "0px 0px 80px 0px" });
 
-            // Scroll progress bar + Hero Big Ben subtle zoom parallax
-            const progressBar = document.getElementById('scroll-progress');
-            const bigBen = document.getElementById('hero-bigben');
-            window.addEventListener('scroll', () => {
+                revealEls.forEach(el => observer.observe(el));
+            } else {
+                revealEls.forEach(el => el.classList.add("is-visible"));
+            }
+
+            revealVisibleInViewport();
+            window.addEventListener("scroll", revealVisibleInViewport, { passive: true });
+
+            // Progreso de lectura + Parallax sutil del arco del Big Ben
+            const progressBar = document.getElementById("scroll-progress");
+            const bigBen = document.getElementById("hero-bigben");
+
+            window.addEventListener("scroll", () => {
                 const scrollTop = window.scrollY;
                 const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-                progressBar.style.width = `${pct}%`;
+                const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+
+                if (progressBar) {
+                    progressBar.style.width = `${pct}%`;
+                }
 
                 if (bigBen && scrollTop < 900) {
-                    const scale = 1 + scrollTop * 0.00022;
-                    const translateY = scrollTop * -0.06;
+                    const scale = 1 + scrollTop * 0.0002;
+                    const translateY = scrollTop * -0.08;
                     bigBen.style.transform = `translateY(${translateY}px) scale(${scale})`;
                 }
             }, { passive: true });
