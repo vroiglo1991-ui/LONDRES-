@@ -381,7 +381,7 @@
     <!-- ======================================================================
          NAVBAR STICKY CON RELOJ DE LONDRES EN DIRECTO
          ====================================================================== -->
-    <nav class="sticky top-0 z-50 bg-[#EAE6DF]/88 backdrop-blur-lg border-b border-black/10">
+    <nav class="sticky top-0 z-50 bg-[#FAF8F4]/95 backdrop-blur-lg border-b border-black/15 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <!-- Logo + Live London Clock -->
             <div class="flex items-center gap-3.5">
@@ -1090,7 +1090,7 @@
          ====================================================================== -->
     <div class="md:hidden fixed bottom-4 inset-x-4 z-50 flex justify-center pointer-events-none">
         <nav aria-label="Accesos rápidos móvil"
-             class="pointer-events-auto bg-[#121417]/92 backdrop-blur-xl text-white border border-white/15 rounded-full px-2.5 py-2 shadow-2xl flex items-center gap-1">
+             class="pointer-events-auto bg-[#121417] text-white border border-white/20 rounded-full px-2.5 py-2 shadow-[0_14px_34px_rgba(18,20,23,0.45)] flex items-center gap-1">
             <a href="#itinerario" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-[11px] font-semibold hover:bg-white/10 transition-colors">
                 <i data-lucide="route" class="w-3.5 h-3.5 text-amber-300"></i>
                 <span>Ruta</span>
@@ -1251,9 +1251,33 @@
                     tag: "Iconic Shopping",
                     badgeColor: "bg-[#B22222] text-white",
                     desc: "Foto imprescindible con las pantallas gigantes de Piccadilly Circus y parada obligatoria en Leicester Square para entrar en M&M's World (4 plantas de chocolate) y la LEGO Store (con el Big Ben gigante de piezas).",
-                    tip: "Ideal para cerrar la tarde con fotos divertidas antes de cenar y volver descansando al hotel.",
+                    tip: "Ideal para cerrar la tarde con fotos divertidas antes de cenar y disfrutar de la noche londinense.",
                     googleMaps: "https://www.google.com/maps/search/?api=1&query=Piccadilly+Circus+London",
                     citymapper: "https://citymapper.com/directions?endcoord=51.5100,-0.1347&endname=Piccadilly%20Circus"
+                },
+                {
+                    id: "d1-7",
+                    time: "19:30",
+                    duration: "Cena",
+                    title: "Cena en Covent Garden",
+                    tag: "Cena & Ambiente",
+                    badgeColor: "bg-teal-700 text-white",
+                    desc: "Cena con encanto en la plaza cubierta de Covent Garden, rodeados de música en directo, terrazas con calefacción y la decoración festiva de Año Nuevo.",
+                    tip: "Aprovechad para dar una vuelta por las calles empedradas de Seven Dials y Neal's Yard si os queda energía.",
+                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Covent+Garden+London",
+                    citymapper: "https://citymapper.com/directions?endcoord=51.5117,-0.1240&endname=Covent%20Garden"
+                },
+                {
+                    id: "d1-8",
+                    time: "21:30",
+                    duration: "Paseo nocturno",
+                    title: "Paseo nocturno por la calle de las luces (Regent & Carnaby St)",
+                    tag: "Luces Nocturnas",
+                    badgeColor: "bg-amber-600 text-white",
+                    desc: "Broche de oro del Día 1 caminando bajo las espectaculares luces nocturnas de Regent Street, Oxford Street y Carnaby Street, cuando el centro está más mágico.",
+                    tip: "El mejor momento para hacer fotos sin tanta gente; después, bus o metro directo de vuelta al DoubleTree Victoria.",
+                    googleMaps: "https://www.google.com/maps/dir/?api=1&origin=Covent+Garden,+London&destination=Regent+Street,+London&waypoints=Carnaby+Street,+London|Oxford+Street,+London&travelmode=walking",
+                    citymapper: "https://citymapper.com/directions?endcoord=51.5115,-0.1419&endname=Regent%20Street"
                 }
             ],
             day2: [
@@ -1271,6 +1295,18 @@
                 },
                 {
                     id: "d2-2",
+                    time: "10:45",
+                    duration: "09:30 — 12:00",
+                    title: "Paseo por London Bridge",
+                    tag: "Photo Spot",
+                    badgeColor: "bg-amber-600 text-white",
+                    desc: "Antes de subir a la reserva de las 12:00, paseo matinal cruzando London Bridge junto al Támesis con vistas al Tower Bridge, The Shard y el skyline de la City.",
+                    tip: "Está a un paseo corto de Sky Garden, así que iréis con margen de sobra para entrar tranquilos.",
+                    googleMaps: "https://www.google.com/maps/search/?api=1&query=London+Bridge",
+                    citymapper: "https://citymapper.com/directions?endcoord=51.5079,-0.0877&endname=London%20Bridge"
+                },
+                {
+                    id: "d2-3",
                     time: "12:00",
                     duration: "Reserva confirmada",
                     title: "Sky Garden — Vistas 360° de Londres",
@@ -1282,16 +1318,40 @@
                     citymapper: "https://citymapper.com/directions?endcoord=51.5113,-0.0836&endname=Sky%20Garden"
                 },
                 {
-                    id: "d2-3",
+                    id: "d2-4",
                     time: "14:00",
-                    duration: "Entrada gratuita",
-                    title: "British Museum",
+                    duration: "A elegir • Gratis",
+                    title: "Tarde de museos (¡a elegir!)",
                     tag: "Cultura",
-                    badgeColor: "bg-amber-600 text-white",
-                    desc: "Recorrido por las salas principales del British Museum: Piedra Rosetta, esculturas del Partenón, momias egipcias y el espectacular patio acristalado.",
-                    tip: "La entrada general es gratuita; centraros en las galerías imprescindibles para disfrutar sin prisas.",
+                    badgeColor: "bg-teal-700 text-white",
+                    desc: "Tarde libre para elegir vuestro museo favorito: <strong>British Museum</strong> (Piedra Rosetta y Great Court), <strong>Natural History Museum</strong> (esqueleto gigante y arquitectura espectacular) o <strong>National Gallery</strong>.",
+                    tip: "La entrada general a estos tres museos es completamente gratuita; elegid según lo que más os apetezca.",
                     googleMaps: "https://www.google.com/maps/search/?api=1&query=British+Museum+London",
                     citymapper: "https://citymapper.com/directions?endcoord=51.5194,-0.1270&endname=British%20Museum"
+                },
+                {
+                    id: "d2-5",
+                    time: "17:00",
+                    duration: "Despedida",
+                    title: "Último paseo por Westminster y Hyde Park",
+                    tag: "Atardecer",
+                    badgeColor: "bg-amber-600 text-white",
+                    desc: "Último recorrido para despedir Londres con calma: las vistas iluminadas de Westminster y el Big Ben, y un paseo agradable por el verde de Hyde Park.",
+                    tip: "Buen momento para las últimas fotos con los gorros londinenses y tomar algo calentito.",
+                    googleMaps: "https://www.google.com/maps/dir/Westminster,+London/Hyde+Park,+London",
+                    citymapper: "https://citymapper.com/directions?endcoord=51.5073,-0.1657&endname=Hyde%20Park"
+                },
+                {
+                    id: "d2-6",
+                    time: "19:30",
+                    duration: "~30-35 min",
+                    title: "Tren a Gatwick para dormir cerca del aeropuerto",
+                    tag: "Regreso",
+                    badgeColor: "bg-[#121417] text-white",
+                    desc: "Recogida de maletas en el DoubleTree Victoria y tren directo desde London Victoria hasta el aeropuerto de Gatwick (Gatwick Express o Southern Railway) para descansar y salir sin prisas al día siguiente.",
+                    tip: "Comprobad en las pantallas de Victoria Station el andén del próximo tren hacia Gatwick Airport.",
+                    googleMaps: "https://www.google.com/maps/dir/DoubleTree+by+Hilton+Hotel+London+Victoria/Gatwick+Airport",
+                    citymapper: "https://citymapper.com/directions?endcoord=51.1537,-0.1821&endname=Gatwick%20Airport"
                 }
             ]
         };
